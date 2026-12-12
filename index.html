@@ -4,10 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ERMESANREMO — Lo Speciale del Festival | Giornale Universitario Ermes</title>
-  <meta name="description" content="Notizie, pagelle, curiosità e approfondimenti sul Festival di Sanremo a cura della redazione di Ermes - Giornale Universitario UMG." />
+  <meta name="description" content="Notizie, pagelle, diretta liveblog, curiosità e approfondimenti sul Festival di Sanremo a cura della redazione di Ermes - Giornale Universitario UMG." />
   <link rel="icon" href="https://www.ermes-umg.it/favicon.ico" />
 
-  <!-- Google Fonts: Playfair Display (Editoriale) + Plus Jakarta Sans (UI moderna) -->
+  <!-- Google Fonts: Playfair Display + Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -153,22 +153,7 @@
       padding: 0 16px;
     }
 
-    /* BANNER LIVEBLOG PLACEHOLDER (PRONTO PER IL PROSSIMO STEP) */
-    .live-teaser {
-      background: linear-gradient(90deg, var(--navy-deep), var(--navy-mid));
-      color: #ffffff;
-      border-radius: 12px;
-      padding: 14px 20px;
-      margin-bottom: 28px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 12px;
-      border-left: 5px solid var(--gold-primary);
-      box-shadow: 0 4px 14px rgba(9, 19, 44, 0.08);
-    }
-
+    /* BADGE LIVE */
     .live-badge {
       display: inline-flex;
       align-items: center;
@@ -194,6 +179,135 @@
     @keyframes pulse {
       0%, 100% { opacity: 1; transform: scale(1); }
       50% { opacity: 0.4; transform: scale(1.3); }
+    }
+
+    /* BOX LIVEBLOG STILE WHATSAPP (VISIBILE SOLO QUANDO ATTIVO) */
+    .wa-live-box {
+      display: none;
+      background: #ffffff;
+      border: 2px solid var(--gold-primary);
+      border-radius: 16px;
+      overflow: hidden;
+      margin-bottom: 30px;
+      box-shadow: 0 12px 32px rgba(9, 19, 44, 0.14);
+    }
+
+    .wa-live-box.is-active {
+      display: block;
+    }
+
+    .wa-header {
+      background: linear-gradient(90deg, var(--navy-deep), var(--navy-mid));
+      color: #fff;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 2px solid var(--gold-primary);
+    }
+
+    .wa-header-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .wa-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--gold-primary);
+      color: var(--navy-deep);
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Playfair Display', serif;
+    }
+
+    .wa-chat-body {
+      background-color: #efeae2;
+      background-image: radial-gradient(#d8d0c5 1px, transparent 1px);
+      background-size: 18px 18px;
+      max-height: 460px;
+      overflow-y: auto;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .wa-bubble {
+      background: #ffffff;
+      border-radius: 0 14px 14px 14px;
+      padding: 10px 14px;
+      max-width: 82%;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+      position: relative;
+      border-left: 3px solid var(--gold-primary);
+    }
+
+    .wa-author {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--navy-mid);
+      margin-bottom: 4px;
+    }
+
+    .wa-text {
+      font-size: 0.94rem;
+      color: #111827;
+      white-space: pre-wrap;
+    }
+
+    .wa-img {
+      max-width: 100%;
+      max-height: 280px;
+      border-radius: 10px;
+      margin-top: 6px;
+      display: block;
+      object-fit: cover;
+    }
+
+    .wa-audio {
+      width: 100%;
+      max-width: 280px;
+      height: 38px;
+      margin-top: 6px;
+    }
+
+    .wa-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 6px;
+      gap: 10px;
+    }
+
+    .wa-reactions {
+      display: flex;
+      gap: 6px;
+    }
+
+    .wa-react-btn {
+      background: #f3f4f6;
+      border: 1px solid #e5e7eb;
+      border-radius: 999px;
+      padding: 2px 8px;
+      font-size: 0.75rem;
+      cursor: pointer;
+      transition: transform 0.15s;
+    }
+
+    .wa-react-btn:hover {
+      transform: scale(1.1);
+      background: #fef3c7;
+    }
+
+    .wa-time {
+      font-size: 0.7rem;
+      color: #6b7280;
+      margin-left: auto;
     }
 
     /* GRIGLIA EDITORIALE: APERTURA + SIDEBAR */
@@ -459,28 +573,6 @@
       color: var(--gold-light);
     }
 
-    .quick-item {
-      padding: 12px 0;
-      border-bottom: 1px solid var(--border-soft);
-    }
-
-    .quick-item:last-child {
-      border-bottom: none;
-      padding-bottom: 0;
-    }
-
-    .quick-item h4 {
-      font-family: 'Playfair Display', Georgia, serif;
-      font-size: 1rem;
-      color: var(--navy-deep);
-      margin-bottom: 4px;
-    }
-
-    .quick-item span {
-      font-size: 0.78rem;
-      color: #6b7280;
-    }
-
     /* FOOTER */
     footer {
       background: var(--navy-deep);
@@ -525,6 +617,9 @@
       .hero-body {
         padding: 18px;
       }
+      .wa-bubble {
+        max-width: 92%;
+      }
     }
   </style>
 </head>
@@ -552,21 +647,26 @@
       <a href="index.html" class="active">Home</a>
       <a href="#articoli">Articoli &amp; News</a>
       <a href="#pagelle">Pagelle &amp; Serate</a>
-      <a href="#live-section">Liveblog</a>
       <a href="archivio/2026/index.html" class="archive-link">📂 Archivio 2026</a>
     </nav>
   </header>
 
   <main class="container">
 
-    <!-- STRISCIA PREDISPOSTA PER IL LIVEBLOG -->
-    <div class="live-teaser" id="live-section">
-      <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
-        <span class="live-badge"><span class="live-dot"></span> Speciale Festival</span>
-        <span style="font-size:0.95rem;">Segui il racconto dell'Ariston con gli inviati e la redazione di <strong>Ermes UMG</strong>.</span>
+    <!-- BOX LIVEBLOG STILE WHATSAPP (APPARE SOLO QUANDO ATTIVATO DALLA REDAZIONE) -->
+    <section class="wa-live-box" id="waLiveContainer">
+      <div class="wa-header">
+        <div class="wa-header-left">
+          <div class="wa-avatar">ES</div>
+          <div>
+            <div style="font-weight:700; font-size:1rem;">Canale Diretta ErmesSanremo</div>
+            <div style="font-size:0.76rem; color:var(--gold-light);">Dall'Ariston e dalla redazione UMG • In tempo reale</div>
+          </div>
+        </div>
+        <span class="live-badge"><span class="live-dot"></span> IN DIRETTA</span>
       </div>
-      <a href="#articoli" style="color:var(--gold-light); font-weight:700; font-size:0.86rem;">Scopri gli articoli ↓</a>
-    </div>
+      <div class="wa-chat-body" id="waChatMessages"></div>
+    </section>
 
     <!-- GRIGLIA PRINCIPALE -->
     <div class="editorial-grid">
@@ -577,7 +677,6 @@
         <article class="hero-article">
           <a href="articolo.html">
             <div class="hero-cover">
-              <!-- Qui verrà mostrata la foto dell'articolo in primo piano -->
               <span class="cat-pill">In Primo Piano</span>
               <span class="amp-tag">⚡ Lettura rapida AMP</span>
             </div>
@@ -601,7 +700,7 @@
         </div>
 
         <div class="articles-grid" id="articles-container">
-          <!-- Card esempio 1 (verranno poi popolate automaticamente dagli articoli pubblicati dalla redazione) -->
+          <!-- Card iniziali (sostituite automaticamente dagli articoli pubblicati in data/articoli.json) -->
           <article class="card">
             <a href="articolo.html" style="display:flex; flex-direction:column; height:100%;">
               <div class="card-thumb">
@@ -618,7 +717,6 @@
             </a>
           </article>
 
-          <!-- Card esempio 2 -->
           <article class="card">
             <a href="articolo.html" style="display:flex; flex-direction:column; height:100%;">
               <div class="card-thumb">
@@ -637,7 +735,7 @@
         </div>
       </div>
 
-      <!-- COLONNA DESTRA (SIDEBAR): LE 5 SERATE & APPROFONDIMENTI -->
+      <!-- COLONNA DESTRA (SIDEBAR): LE 5 SERATE & ARCHIVIO -->
       <aside>
         <div class="sidebar-box dark-box" id="pagelle">
           <h3 class="sidebar-title">
@@ -680,59 +778,124 @@
     <p style="font-size:0.78rem; color:#94a3b8; margin-top:10px;">Creato per la redazione di Ermes UMG</p>
   </footer>
 
+  <!-- SCRIPT LIVEBLOG + CARICAMENTO AUTOMATICO ARTICOLI AMP -->
   <script>
-  document.addEventListener("DOMContentLoaded", async () => {
-    try {
-      const res = await fetch("data/articoli.json?t=" + Date.now());
-      if (!res.ok) return;
-      const data = await res.json();
-      const articoli = data.articoli || [];
-      if (articoli.length === 0) return;
+    const LIVE_WORKER_URL = "https://ermesanremo-live.ermesgiornale-umg.workers.dev";
+    let lastMsgCount = -1;
 
-      const hero = articoli.find(a => a.in_evidenza) || articoli[0];
-      const heroLink = document.querySelector(".hero-article a");
-      if (hero && heroLink) {
-        heroLink.href = hero.url || "articolo.html";
-        heroLink.querySelector(".cat-pill").textContent = hero.categoria;
-        heroLink.querySelector(".hero-title").textContent = hero.titolo;
-        heroLink.querySelector(".hero-excerpt").textContent = hero.sottotitolo;
-        heroLink.querySelector(".article-meta span").innerHTML = `A cura di <strong>${hero.autore}</strong>`;
-        if (hero.immagine) {
-          const cover = heroLink.querySelector(".hero-cover");
-          const img = document.createElement("img");
-          img.src = hero.immagine;
-          img.alt = hero.titolo;
-          cover.prepend(img);
+    async function refreshLiveChat() {
+      try {
+        const res = await fetch(`${LIVE_WORKER_URL}/status?t=${Date.now()}`);
+        if (!res.ok) return;
+        const data = await res.json();
+        const box = document.getElementById("waLiveContainer");
+
+        if (!data.active) {
+          box.classList.remove("is-active");
+          return;
         }
-      }
 
-      const altri = articoli.filter(a => a.id !== hero.id);
-      const grid = document.getElementById("articles-container");
-      if (altri.length > 0 && grid) {
-        grid.innerHTML = altri.map(art => `
-          <article class="card">
-            <a href="${art.url || 'articolo.html'}" style="display:flex; flex-direction:column; height:100%;">
-              <div class="card-thumb">
-                ${art.immagine ? `<img src="${art.immagine}" alt="${art.titolo}">` : ""}
-                <span class="card-badge">${art.categoria}</span>
+        box.classList.add("is-active");
+        const feed = document.getElementById("waChatMessages");
+        const msgs = data.messages || [];
+
+        if (msgs.length === lastMsgCount) return;
+        lastMsgCount = msgs.length;
+
+        if (msgs.length === 0) {
+          feed.innerHTML = `<div style="text-align:center; color:#6b7280; font-size:0.88rem; padding:20px;">La diretta è iniziata! A breve i primi aggiornamenti della redazione...</div>`;
+          return;
+        }
+
+        feed.innerHTML = msgs.map(m => `
+          <div class="wa-bubble">
+            <div class="wa-author">✍️ ${m.author}</div>
+            ${m.text ? `<div class="wa-text">${m.text}</div>` : ""}
+            ${m.image ? `<img class="wa-img" src="${m.image}" alt="Foto dalla diretta" loading="lazy" />` : ""}
+            ${m.audio ? `<audio class="wa-audio" controls preload="none" src="${m.audio}"></audio>` : ""}
+            <div class="wa-footer">
+              <div class="wa-reactions">
+                <button class="wa-react-btn" onclick="sendReaction('${m.id}','heart')">❤️ ${m.reactions?.heart || 0}</button>
+                <button class="wa-react-btn" onclick="sendReaction('${m.id}','fire')">🔥 ${m.reactions?.fire || 0}</button>
+                <button class="wa-react-btn" onclick="sendReaction('${m.id}','clap')">👏 ${m.reactions?.clap || 0}</button>
               </div>
-              <div class="card-content">
-                <h3 class="card-title">${art.titolo}</h3>
-                <p class="card-desc">${art.sottotitolo}</p>
-                <div class="article-meta">
-                  <span>${art.autore}</span>
-                  <span>⚡ AMP</span>
-                </div>
-              </div>
-            </a>
-          </article>
+              <span class="wa-time">${m.time}</span>
+            </div>
+          </div>
         `).join("");
-      }
-    } catch (e) {
-      console.log("Caricamento articoli iniziale");
+
+        feed.scrollTop = feed.scrollHeight;
+      } catch (e) {}
     }
-  });
-</script>
+
+    async function sendReaction(id, type) {
+      try {
+        await fetch(`${LIVE_WORKER_URL}/react`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ id, type })
+        });
+        lastMsgCount = -1;
+        refreshLiveChat();
+      } catch (e) {}
+    }
+
+    async function loadArticlesFeed() {
+      try {
+        const res = await fetch("data/articoli.json?t=" + Date.now());
+        if (!res.ok) return;
+        const data = await res.json();
+        const articoli = data.articoli || [];
+        if (articoli.length === 0) return;
+
+        const hero = articoli.find(a => a.in_evidenza) || articoli[0];
+        const heroLink = document.querySelector(".hero-article a");
+        if (hero && heroLink) {
+          heroLink.href = hero.url || "articolo.html";
+          heroLink.querySelector(".cat-pill").textContent = hero.categoria;
+          heroLink.querySelector(".hero-title").textContent = hero.titolo;
+          heroLink.querySelector(".hero-excerpt").textContent = hero.sottotitolo;
+          heroLink.querySelector(".article-meta span").innerHTML = `A cura di <strong>${hero.autore}</strong>`;
+          if (hero.immagine) {
+            const cover = heroLink.querySelector(".hero-cover");
+            const img = document.createElement("img");
+            img.src = hero.immagine;
+            img.alt = hero.titolo;
+            cover.prepend(img);
+          }
+        }
+
+        const altri = articoli.filter(a => a.id !== hero.id);
+        const grid = document.getElementById("articles-container");
+        if (altri.length > 0 && grid) {
+          grid.innerHTML = altri.map(art => `
+            <article class="card">
+              <a href="${art.url || 'articolo.html'}" style="display:flex; flex-direction:column; height:100%;">
+                <div class="card-thumb">
+                  ${art.immagine ? `<img src="${art.immagine}" alt="${art.titolo}">` : ""}
+                  <span class="card-badge">${art.categoria}</span>
+                </div>
+                <div class="card-content">
+                  <h3 class="card-title">${art.titolo}</h3>
+                  <p class="card-desc">${art.sottotitolo}</p>
+                  <div class="article-meta">
+                    <span>${art.autore}</span>
+                    <span>⚡ AMP</span>
+                  </div>
+                </div>
+              </a>
+            </article>
+          `).join("");
+        }
+      } catch (e) {}
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      loadArticlesFeed();
+      refreshLiveChat();
+      setInterval(refreshLiveChat, 5000);
+    });
+  </script>
 
 </body>
 </html>
