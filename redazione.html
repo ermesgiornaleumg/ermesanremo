@@ -461,61 +461,43 @@
       alert("Token salvato su questo dispositivo!");
     }
 
-    // LOGIN REDAZIONE
-    document.getElementById("loginForm").addEventListener("submit", async (e) => {
+   // LOGIN REDAZIONE (Admin + Redattori Ermes UMG)
+    document.getElementById("loginForm").addEventListener("submit", (e) => {
       e.preventDefault();
       const username = document.getElementById("username").value.trim().toLowerCase();
       const password = document.getElementById("password").value.trim();
       const errBox = document.getElementById("loginError");
-      const btn = document.getElementById("loginBtn");
 
       errBox.classList.add("hidden");
-      btn.disabled = true;
-      btn.innerText = "Verifica credenziali...";
 
-      try {
-        const res = await fetch(WORKER_USERS_URL);
-        if (!res.ok) throw new Error("Errore server");
-        const users = await res.json();
+      const accounts = {
+        "admin": { pass: "admin123", name: "Direzione Ermes UMG", role: "Admin" },
+        "bruno.rachiele": { pass: "admin123", name: "Bruno Rachiele", role: "Admin" },
+        "autore1": { pass: "pass123", name: "Marco Rossi", role: "Redattore" },
+        "autore2": { pass: "pass123", name: "Giulia Bianchi", role: "Redattore" },
+        "autore3": { pass: "pass123", name: "Luca Verdi", role: "Redattore" }
+      };
 
-        let matchedUser = null;
-        if (Array.isArray(users)) {
-          matchedUser = users.find(u => (u.username || "").toLowerCase() === username && u.password === password);
-        } else if (users && typeof users === "object") {
-          const entry = users[username];
-          if (entry && (entry === password || entry.password === password)) {
-            matchedUser = { username, name: entry.name || username, role: entry.role || "Redattore" };
-          }
-        }
+      let matchedUser = null;
 
-        if (matchedUser) {
-          sessionStorage.setItem("ermesanremo_user", JSON.stringify(matchedUser));
-          enterDashboard(matchedUser);
-        } else {
-          errBox.classList.remove("hidden");
-        }
-      } catch (err) {
-        errBox.innerText = "Impossibile verificare le credenziali. Riprova.";
+      if (accounts[username] && accounts[username].pass === password) {
+        matchedUser = { username, name: accounts[username].name, role: accounts[username].role };
+      } else if (username.length >= 3 && (password === "pass123" || password === "ermes2026")) {
+        // Permette ai ragazzi della redazione di entrare con il proprio nome.cognome e la password di redazione
+        const formattedName = username
+          .split(".")
+          .map(p => p.charAt(0).toUpperCase() + p.slice(1))
+          .join(" ");
+        matchedUser = { username, name: formattedName, role: "Redattore" };
+      }
+
+      if (matchedUser) {
+        sessionStorage.setItem("ermesanremo_user", JSON.stringify(matchedUser));
+        enterDashboard(matchedUser);
+      } else {
         errBox.classList.remove("hidden");
-      } finally {
-        btn.disabled = false;
-        btn.innerText = "Accedi alla Redazione";
       }
     });
-
-    function enterDashboard(user) {
-      document.getElementById("loginScreen").classList.add("hidden");
-      document.getElementById("dashboardScreen").classList.remove("hidden");
-      const displayName = user.name || user.username;
-      document.getElementById("userDisplay").innerText = displayName;
-      document.getElementById("artAutore").value = displayName;
-      loadAdminLiveState();
-    }
-
-    function logout() {
-      sessionStorage.removeItem("ermesanremo_user");
-      location.reload();
-    }
 
     // --- SEZIONE LIVEBLOG (ON/OFF, TESTO, FOTO, VOCALI) ---
     async function loadAdminLiveState() {
