@@ -276,7 +276,7 @@
     <header class="topbar">
       <div class="topbar-left">
         <img src="assets/logo-ermesanremo.png" alt="ErmesSanremo" />
-        <span style="font-weight:700; font-size:0.95rem; color:var(--gold-light);">Pannello Pubblicazione AMP</span>
+        <span style="font-weight:700; font-size:0.95rem; color:var(--gold-light);">Pannello Redazione</span>
       </div>
       <div style="display:flex; align-items:center; gap:10px;">
         <a href="index.html" target="_blank" style="color:#cbd5e1; font-size:0.82rem; text-decoration:none;">Vedi Sito ↗</a>
@@ -287,16 +287,59 @@
 
     <main class="main-container">
 
-      <!-- CONFIGURAZIONE TOKEN GITHUB (Salvato nel browser del dispositivo) -->
+      <!-- 1. REGIA DIRETTA LIVEBLOG STILE WHATSAPP -->
+      <div class="panel-card" style="border-top: 4px solid #dc2626;">
+        <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; margin-bottom:16px;">
+          <div>
+            <h2>🎙️ Regia Diretta Liveblog (Stile WhatsApp)</h2>
+            <p style="font-size:0.86rem; color:#6b7280;">Attiva il box sulla Home e invia aggiornamenti, foto o messaggi vocali in tempo reale.</p>
+          </div>
+          <div style="display:flex; align-items:center; gap:10px;">
+            <span id="liveStateBadge" style="font-weight:800; font-size:0.82rem; padding:6px 12px; border-radius:999px; background:#fee2e2; color:#991b1b;">● OFFLINE</span>
+            <button type="button" id="toggleLiveBtn" onclick="toggleLiveStatus()" style="background:var(--navy-deep); color:var(--gold-light); border:1px solid var(--gold-primary); padding:8px 14px; border-radius:9px; font-weight:700; cursor:pointer;">
+              Attiva Diretta su Home
+            </button>
+          </div>
+        </div>
+
+        <!-- COMPOSITORE MESSAGGIO -->
+        <div style="background:#f9fafb; border:1px solid #e5e7eb; border-radius:12px; padding:14px;">
+          <textarea id="liveTextInput" rows="2" placeholder="Scrivi un aggiornamento rapido per la diretta..." style="width:100%; border:1px solid #d1d5db; border-radius:8px; padding:10px; font-family:inherit; margin-bottom:10px;"></textarea>
+
+          <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px;">
+            <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+              <label style="background:#fff; border:1px solid #d1d5db; padding:7px 12px; border-radius:8px; font-size:0.84rem; font-weight:600; cursor:pointer;">
+                📷 Allega Foto
+                <input type="file" id="livePhotoInput" accept="image/*" style="display:none;" onchange="handleLivePhoto(this)" />
+              </label>
+
+              <button type="button" id="recordVoiceBtn" onclick="toggleVoiceRecording()" style="background:#fff; border:1px solid #d1d5db; padding:7px 12px; border-radius:8px; font-size:0.84rem; font-weight:600; cursor:pointer;">
+                🎙️ Registra Vocale
+              </button>
+
+              <span id="mediaPreviewLabel" style="font-size:0.8rem; color:#059669; font-weight:600;"></span>
+            </div>
+
+            <button type="button" id="sendLiveMsgBtn" onclick="sendLiveMessage()" style="background:#16a34a; color:#fff; border:none; padding:9px 18px; border-radius:9px; font-weight:700; cursor:pointer;">
+              Invia in Diretta ➤
+            </button>
+          </div>
+        </div>
+
+        <!-- ELENCO MESSAGGI INVIATI -->
+        <div id="adminLiveList" style="margin-top:16px; max-height:240px; overflow-y:auto; display:flex; flex-direction:column; gap:8px;"></div>
+      </div>
+
+      <!-- 2. CONFIGURAZIONE TOKEN GITHUB PER PUBBLICAZIONE ARTICOLI AMP -->
       <div class="config-box" id="tokenAlert">
-        <strong>⚙️ Collegamento Pubblicazione Diretta:</strong> Per pubblicare direttamente le pagine AMP su GitHub senza aprire il codice, incolla qui una sola volta il <em>GitHub Fine-Grained Token</em> del repository <code>ermesanremo</code>:
+        <strong>⚙️ Collegamento Pubblicazione Articoli AMP:</strong> Per pubblicare pagine AMP su GitHub dal pannello, incolla qui una sola volta il <em>GitHub Token</em> del repository <code>ermesanremo</code>:
         <div style="display:flex; gap:8px; margin-top:8px;">
           <input type="password" id="ghTokenInput" placeholder="github_pat_..." style="flex:1; padding:7px 10px; border:1px solid #d97706; border-radius:7px; font-size:0.85rem;" />
           <button type="button" onclick="saveGhToken()" style="background:#92400e; color:#fff; border:none; padding:7px 14px; border-radius:7px; font-weight:700; cursor:pointer;">Salva Token</button>
         </div>
       </div>
 
-      <!-- FORM CREAZIONE ARTICOLO AMP -->
+      <!-- 3. FORM CREAZIONE ARTICOLO AMP -->
       <div class="panel-card">
         <h2>Nuovo Articolo o Pagella (Formato ⚡ AMP)</h2>
         <p style="font-size:0.88rem; color:#6b7280; margin-bottom:20px;">
@@ -374,9 +417,16 @@
 
   <script>
     const WORKER_USERS_URL = "https://white-sky-0801.ermesgiornale-umg.workers.dev/users";
+    const LIVE_WORKER_URL = "https://ermesanremo-live.ermesgiornale-umg.workers.dev";
     const REPO_OWNER = "ermesgiornaleumg";
     const REPO_NAME = "ermesanremo";
+
     let quill;
+    let isLiveActive = false;
+    let pendingImageBase64 = "";
+    let pendingAudioBase64 = "";
+    let mediaRecorder = null;
+    let audioChunks = [];
 
     document.addEventListener("DOMContentLoaded", () => {
       quill = new Quill('#editor', {
@@ -411,7 +461,7 @@
       alert("Token salvato su questo dispositivo!");
     }
 
-    // LOGIN COLLEGATO IN SOLA LETTURA AL WORKER UFFICIALE ERMES UMG
+    // LOGIN REDAZIONE
     document.getElementById("loginForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       const username = document.getElementById("username").value.trim().toLowerCase();
@@ -459,6 +509,7 @@
       const displayName = user.name || user.username;
       document.getElementById("userDisplay").innerText = displayName;
       document.getElementById("artAutore").value = displayName;
+      loadAdminLiveState();
     }
 
     function logout() {
@@ -466,6 +517,147 @@
       location.reload();
     }
 
+    // --- SEZIONE LIVEBLOG (ON/OFF, TESTO, FOTO, VOCALI) ---
+    async function loadAdminLiveState() {
+      try {
+        const res = await fetch(`${LIVE_WORKER_URL}/status?t=${Date.now()}`);
+        if (!res.ok) return;
+        const data = await res.json();
+        isLiveActive = !!data.active;
+        updateLiveToggleUI();
+
+        const list = document.getElementById("adminLiveList");
+        const msgs = (data.messages || []).slice().reverse();
+        list.innerHTML = msgs.map(m => `
+          <div style="display:flex; align-items:center; justify-content:space-between; background:#f8fafc; border:1px solid #e2e8f0; padding:8px 12px; border-radius:8px; font-size:0.84rem;">
+            <div>
+              <strong>${m.author}</strong> (${m.time}): ${m.text || ""} ${m.image ? "📷 [Foto]" : ""} ${m.audio ? "🎙️ [Vocale]" : ""}
+            </div>
+            <button onclick="deleteLiveMsg('${m.id}')" style="background:#fee2e2; color:#b91c1c; border:none; padding:4px 8px; border-radius:6px; font-weight:700; cursor:pointer;">Elimina</button>
+          </div>
+        `).join("");
+      } catch (e) {}
+    }
+
+    function updateLiveToggleUI() {
+      const badge = document.getElementById("liveStateBadge");
+      const btn = document.getElementById("toggleLiveBtn");
+      if (isLiveActive) {
+        badge.style.background = "#dcfce7";
+        badge.style.color = "#166534";
+        badge.innerText = "● IN DIRETTA (VISIBILE)";
+        btn.innerText = "Spegni Diretta";
+      } else {
+        badge.style.background = "#fee2e2";
+        badge.style.color = "#991b1b";
+        badge.innerText = "● OFFLINE (NASCOSTA)";
+        btn.innerText = "Attiva Diretta su Home";
+      }
+    }
+
+    async function toggleLiveStatus() {
+      const newState = !isLiveActive;
+      await fetch(`${LIVE_WORKER_URL}/toggle`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ active: newState })
+      });
+      isLiveActive = newState;
+      updateLiveToggleUI();
+    }
+
+    function handleLivePhoto(input) {
+      const file = input.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement("canvas");
+          const maxW = 900;
+          const scale = Math.min(1, maxW / img.width);
+          canvas.width = img.width * scale;
+          canvas.height = img.height * scale;
+          canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+          pendingImageBase64 = canvas.toDataURL("image/jpeg", 0.72);
+          document.getElementById("mediaPreviewLabel").innerText = "✅ Foto pronta per l'invio";
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    async function toggleVoiceRecording() {
+      const btn = document.getElementById("recordVoiceBtn");
+      if (!mediaRecorder || mediaRecorder.state === "inactive") {
+        try {
+          const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+          audioChunks = [];
+          mediaRecorder = new MediaRecorder(stream);
+          mediaRecorder.ondataavailable = e => { if (e.data.size > 0) audioChunks.push(e.data); };
+          mediaRecorder.onstop = () => {
+            const blob = new Blob(audioChunks, { type: mediaRecorder.mimeType || "audio/webm" });
+            const reader = new FileReader();
+            reader.onloadend = () => {
+              pendingAudioBase64 = reader.result;
+              document.getElementById("mediaPreviewLabel").innerText = "✅ Vocale registrato e pronto!";
+            };
+            reader.readAsDataURL(blob);
+            stream.getTracks().forEach(t => t.stop());
+          };
+          mediaRecorder.start();
+          btn.style.background = "#fee2e2";
+          btn.style.color = "#b91c1c";
+          btn.innerText = "⏹️ Stop Registrazione";
+        } catch (err) {
+          alert("Permesso microfono negato o non disponibile.");
+        }
+      } else {
+        mediaRecorder.stop();
+        btn.style.background = "#fff";
+        btn.style.color = "#111827";
+        btn.innerText = "🎙️ Registra Vocale";
+      }
+    }
+
+    async function sendLiveMessage() {
+      const text = document.getElementById("liveTextInput").value.trim();
+      const author = document.getElementById("userDisplay").innerText || "Redazione Ermes";
+      if (!text && !pendingImageBase64 && !pendingAudioBase64) return;
+
+      const btn = document.getElementById("sendLiveMsgBtn");
+      btn.disabled = true;
+      btn.innerText = "Invio...";
+
+      try {
+        await fetch(`${LIVE_WORKER_URL}/message`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            author,
+            text,
+            image: pendingImageBase64,
+            audio: pendingAudioBase64
+          })
+        });
+
+        document.getElementById("liveTextInput").value = "";
+        document.getElementById("mediaPreviewLabel").innerText = "";
+        pendingImageBase64 = "";
+        pendingAudioBase64 = "";
+        loadAdminLiveState();
+      } finally {
+        btn.disabled = false;
+        btn.innerText = "Invia in Diretta ➤";
+      }
+    }
+
+    async function deleteLiveMsg(id) {
+      await fetch(`${LIVE_WORKER_URL}/message?id=${id}`, { method: "DELETE" });
+      loadAdminLiveState();
+    }
+
+    // --- SEZIONE PUBBLICAZIONE ARTICOLI AMP ---
     function slugify(text) {
       return text
         .toString()
@@ -485,7 +677,6 @@
         .replace(/"/g, "&quot;");
     }
 
-    // GENERATORE DI PAGINA 100% AMP VALIDA PER IL SINGOLO ARTICOLO
     function buildAmpArticleHtml(art) {
       const safeTitle = escapeHtml(art.titolo);
       const safeSub = escapeHtml(art.sottotitolo);
@@ -614,10 +805,7 @@
         sha = existing.sha;
       }
 
-      const body = {
-        message,
-        content: toBase64Unicode(contentStr)
-      };
+      const body = { message, content: toBase64Unicode(contentStr) };
       if (sha) body.sha = sha;
 
       const putRes = await fetch(apiUrl, {
@@ -688,11 +876,9 @@
           voto
         };
 
-        // 1. Crea la pagina HTML AMP dedicata in articoli/<slug>.html
         const ampHtml = buildAmpArticleHtml(nuovoArticolo);
         await githubUpsertFile(token, `articoli/${slug}.html`, ampHtml, `Pubblicato articolo AMP: ${titolo}`);
 
-        // 2. Aggiorna data/articoli.json per la Home
         let listaArticoli = [];
         const jsonApiUrl = `https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/contents/data/articoli.json`;
         const jsonRes = await fetch(jsonApiUrl, {
