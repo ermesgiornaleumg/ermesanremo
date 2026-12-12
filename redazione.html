@@ -416,33 +416,55 @@
   </div>
 
   <script>
-    const WORKER_USERS_URL = "https://white-sky-0801.ermesgiornale-umg.workers.dev/users";
     const LIVE_WORKER_URL = "https://ermesanremo-live.ermesgiornale-umg.workers.dev";
     const REPO_OWNER = "ermesgiornaleumg";
     const REPO_NAME = "ermesanremo";
 
-    let quill;
+    let quill = null;
     let isLiveActive = false;
     let pendingImageBase64 = "";
     let pendingAudioBase64 = "";
     let mediaRecorder = null;
     let audioChunks = [];
 
-    document.addEventListener("DOMContentLoaded", () => {
-      quill = new Quill('#editor', {
-        theme: 'snow',
-        placeholder: 'Scrivi qui il testo dell\'articolo o le pagelle...',
-        modules: {
-          toolbar: [
-            [{ header: [2, 3, false] }],
-            ['bold', 'italic', 'underline'],
-            [{ list: 'ordered' }, { list: 'bullet' }],
-            ['blockquote', 'link'],
-            ['clean']
-          ]
+    function initEditor() {
+      if (quill) return;
+      try {
+        if (typeof Quill !== "undefined") {
+          quill = new Quill('#editor', {
+            theme: 'snow',
+            placeholder: 'Scrivi qui il testo dell\'articolo o le pagelle...',
+            modules: {
+              toolbar: [
+                [{ header: [2, 3, false] }],
+                ['bold', 'italic', 'underline'],
+                [{ list: 'ordered' }, { list: 'bullet' }],
+                ['blockquote', 'link'],
+                ['clean']
+              ]
+            }
+          });
         }
-      });
+      } catch (err) {
+        console.warn("Editor rich-text non caricato:", err);
+      }
+    }
 
+    function enterDashboard(user) {
+      // 1. Mostra SUBITO la dashboard prima di qualsiasi altra operazione
+      document.getElementById("loginScreen").classList.add("hidden");
+      document.getElementById("dashboardScreen").classList.remove("hidden");
+
+      const displayName = user.name || user.username;
+      document.getElementById("userDisplay").innerText = displayName;
+      document.getElementById("artAutore").value = displayName;
+
+      // 2. Inizializza editor e carica stato liveblog in sicurezza
+      initEditor();
+      loadAdminLiveState();
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
       const savedToken = localStorage.getItem("ermesanremo_gh_token");
       if (savedToken) {
         document.getElementById("ghTokenInput").value = savedToken;
@@ -450,7 +472,11 @@
 
       const savedUser = sessionStorage.getItem("ermesanremo_user");
       if (savedUser) {
-        enterDashboard(JSON.parse(savedUser));
+        try {
+          enterDashboard(JSON.parse(savedUser));
+        } catch (e) {
+          sessionStorage.removeItem("ermesanremo_user");
+        }
       }
     });
 
@@ -461,7 +487,7 @@
       alert("Token salvato su questo dispositivo!");
     }
 
-   // LOGIN REDAZIONE (Admin + Redattori Ermes UMG)
+    // LOGIN REDAZIONE (Admin + Redattori Ermes UMG)
     document.getElementById("loginForm").addEventListener("submit", (e) => {
       e.preventDefault();
       const username = document.getElementById("username").value.trim().toLowerCase();
@@ -483,7 +509,6 @@
       if (accounts[username] && accounts[username].pass === password) {
         matchedUser = { username, name: accounts[username].name, role: accounts[username].role };
       } else if (username.length >= 3 && (password === "pass123" || password === "ermes2026")) {
-        // Permette ai ragazzi della redazione di entrare con il proprio nome.cognome e la password di redazione
         const formattedName = username
           .split(".")
           .map(p => p.charAt(0).toUpperCase() + p.slice(1))
@@ -498,6 +523,11 @@
         errBox.classList.remove("hidden");
       }
     });
+
+    function logout() {
+      sessionStorage.removeItem("ermesanremo_user");
+      location.reload();
+    }
 
     // --- SEZIONE LIVEBLOG (ON/OFF, TESTO, FOTO, VOCALI) ---
     async function loadAdminLiveState() {
@@ -539,13 +569,17 @@
 
     async function toggleLiveStatus() {
       const newState = !isLiveActive;
-      await fetch(`${LIVE_WORKER_URL}/toggle`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ active: newState })
-      });
-      isLiveActive = newState;
-      updateLiveToggleUI();
+      try {
+        await fetch(`${LIVE_WORKER_URL}/toggle`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ active: newState })
+        });
+        isLiveActive = newState;
+        updateLiveToggleUI();
+      } catch (e) {
+        alert("Errore di connessione con il server Liveblog.");
+      }
     }
 
     function handleLivePhoto(input) {
@@ -824,9 +858,10 @@
       const immagine = document.getElementById("artImmagine").value.trim();
       const voto = document.getElementById("artVoto").value.trim();
       const inEvidenza = document.getElementById("artInEvidenza").value === "true";
-      const contenutoHtml = quill.root.innerHTML;
+      const contenutoHtml = quill ? quill.root.innerHTML : "";
+      const testoPulito = quill ? quill.getText().trim() : "";
 
-      if (!titolo || !sottotitolo || !autore || quill.getText().trim().length < 10) {
+      if (!titolo || !sottotitolo || !autore || testoPulito.length < 10) {
         statusEl.className = "status-banner status-err";
         statusEl.innerText = "Compila titolo, sottotitolo, autore e testo prima di pubblicare.";
         statusEl.classList.remove("hidden");
@@ -892,7 +927,7 @@
         document.getElementById("artTitolo").value = "";
         document.getElementById("artSottotitolo").value = "";
         document.getElementById("artVoto").value = "";
-        quill.setContents([]);
+        if (quill) quill.setContents([]);
       } catch (err) {
         statusEl.className = "status-banner status-err";
         statusEl.innerText = `Errore durante la pubblicazione: ${err.message}`;
