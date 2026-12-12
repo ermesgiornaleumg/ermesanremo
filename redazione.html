@@ -2,7 +2,7 @@
 <html lang="it">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="robots" content="noindex, nofollow" />
   <title>Area Redazione — ERMESANREMO</title>
   <link rel="icon" href="https://www.ermes-umg.it/favicon.ico" />
@@ -22,11 +22,17 @@
       --text-main: #111827;
       --border-soft: #e2dfd7;
       --spotify-green: #1db954;
+      --wa-header: #075e54;
+      --wa-bg: #efeae2;
+      --wa-out: #d9fdd3;
+      --wa-in: #ffffff;
+      --wa-tick: #53bdeb;
+      --wa-btn: #00a884;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, 'Plus Jakarta Sans', 'Segoe UI', Roboto, sans-serif;
       background: var(--bg-page);
       color: var(--text-main);
       min-height: 100vh;
@@ -127,10 +133,7 @@
       color: var(--navy-deep);
     }
 
-    .btn-primary:disabled {
-      opacity: 0.6;
-      cursor: not-allowed;
-    }
+    .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
 
     .error-msg {
       color: #dc2626;
@@ -140,7 +143,7 @@
       margin-bottom: 12px;
     }
 
-    /* TOPBAR */
+    /* TOPBAR STANDARD */
     .topbar {
       background: var(--navy-deep);
       color: #fff;
@@ -159,10 +162,7 @@
       gap: 14px;
     }
 
-    .topbar-left img {
-      height: 42px;
-      width: auto;
-    }
+    .topbar-left img { height: 42px; width: auto; }
 
     .badge-user {
       background: rgba(212, 175, 55, 0.16);
@@ -190,6 +190,316 @@
       padding: 0 16px;
     }
 
+    /* MODALITÀ SOLO WHATSAPP A TUTTO SCHERMO PER CHI HA SOLO LIVECHAT */
+    body.only-live-mode {
+      background: #d1d7db;
+      overflow: hidden;
+    }
+    body.only-live-mode .topbar {
+      display: none;
+    }
+    body.only-live-mode .main-container {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 0;
+      height: 100dvh;
+    }
+    body.only-live-mode .wa-editor-shell {
+      height: 100dvh;
+      border-radius: 0;
+      border: none;
+      margin-bottom: 0;
+    }
+    body.only-live-mode .wa-editor-stream {
+      max-height: none;
+      flex: 1;
+    }
+
+    /* INTERFACCIA WHATSAPP AUTORI */
+    .wa-editor-shell {
+      background: var(--wa-bg);
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid #cbd5e1;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+      margin-bottom: 24px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .wa-ed-header {
+      background: var(--wa-header);
+      color: #ffffff;
+      padding: 11px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .wa-ed-head-left {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+    }
+
+    .wa-ed-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--navy-deep);
+      border: 2px solid var(--gold-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .wa-ed-avatar img { width: 28px; height: 28px; object-fit: contain; }
+
+    .wa-ed-title {
+      font-weight: 700;
+      font-size: 0.98rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .wa-ed-sub {
+      font-size: 0.74rem;
+      color: rgba(255, 255, 255, 0.85);
+    }
+
+    .wa-ed-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .wa-ed-pill {
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .wa-ed-pill:hover { background: rgba(255, 255, 255, 0.25); }
+
+    /* AREA MESSAGGI STILE WHATSAPP */
+    .wa-editor-stream {
+      height: 430px;
+      max-height: 430px;
+      overflow-y: auto;
+      padding: 16px 14px;
+      background-color: #efeae2;
+      background-image:
+        radial-gradient(rgba(17, 27, 33, 0.06) 1px, transparent 1px),
+        radial-gradient(rgba(17, 27, 33, 0.04) 1px, #efeae2 1px);
+      background-size: 26px 26px;
+      background-position: 0 0, 13px 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      scroll-behavior: smooth;
+    }
+
+    .wa-sys-banner {
+      align-self: center;
+      background: #ffeecd;
+      color: #54656f;
+      font-size: 0.75rem;
+      padding: 6px 13px;
+      border-radius: 8px;
+      text-align: center;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+      max-width: 90%;
+    }
+
+    .wa-row {
+      display: flex;
+      width: 100%;
+    }
+    .wa-row.incoming { justify-content: flex-start; }
+    .wa-row.outgoing { justify-content: flex-end; }
+
+    .wa-msg-bubble {
+      max-width: 82%;
+      padding: 7px 10px 6px 11px;
+      border-radius: 10px;
+      box-shadow: 0 1px 2px rgba(11, 20, 26, 0.14);
+      position: relative;
+      min-width: 130px;
+    }
+
+    .wa-row.incoming .wa-msg-bubble {
+      background: var(--wa-in);
+      border-top-left-radius: 0;
+    }
+    .wa-row.incoming .wa-msg-bubble::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -8px;
+      border-top: 10px solid var(--wa-in);
+      border-left: 8px solid transparent;
+    }
+
+    .wa-row.outgoing .wa-msg-bubble {
+      background: var(--wa-out);
+      border-top-right-radius: 0;
+    }
+    .wa-row.outgoing .wa-msg-bubble::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: -8px;
+      border-top: 10px solid var(--wa-out);
+      border-right: 8px solid transparent;
+    }
+
+    .wa-msg-author {
+      font-size: 0.76rem;
+      font-weight: 800;
+      margin-bottom: 2px;
+    }
+
+    .wa-msg-text {
+      font-size: 0.92rem;
+      line-height: 1.4;
+      color: #111b21;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .wa-msg-img {
+      max-width: 100%;
+      max-height: 250px;
+      border-radius: 8px;
+      margin: 4px 0;
+      display: block;
+      object-fit: cover;
+    }
+
+    .wa-msg-audio {
+      width: 230px;
+      max-width: 100%;
+      height: 34px;
+      margin: 4px 0;
+    }
+
+    .wa-msg-meta {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 6px;
+      margin-top: 3px;
+      font-size: 0.68rem;
+      color: #667781;
+    }
+
+    .wa-ticks {
+      color: var(--wa-tick);
+      font-weight: 800;
+      font-size: 0.78rem;
+      letter-spacing: -2px;
+    }
+
+    .wa-del-icon {
+      background: transparent;
+      border: none;
+      color: #991b1b;
+      font-size: 0.74rem;
+      cursor: pointer;
+      opacity: 0.65;
+      padding: 0 2px;
+    }
+    .wa-del-icon:hover { opacity: 1; }
+
+    /* BARRA ALLEGATO IN ANTEPRIMA */
+    .wa-attachment-bar {
+      background: #e9edef;
+      padding: 7px 14px;
+      border-top: 1px solid #d1d7db;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      color: #075e54;
+      font-weight: 700;
+    }
+
+    /* COMPOSER INFERIORE IDENTICO A WHATSAPP */
+    .wa-composer-bar {
+      background: #f0f2f5;
+      padding: 9px 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border-top: 1px solid #d1d7db;
+      flex-shrink: 0;
+    }
+
+    .wa-icon-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: none;
+      background: transparent;
+      color: #54656f;
+      font-size: 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background 0.15s;
+    }
+    .wa-icon-btn:hover { background: rgba(0, 0, 0, 0.06); }
+    .wa-icon-btn.recording {
+      background: #fee2e2;
+      color: #dc2626;
+      animation: pulseRec 1s infinite;
+    }
+    @keyframes pulseRec { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.1); } }
+
+    .wa-input-pill {
+      flex: 1;
+      background: #ffffff;
+      border: none;
+      border-radius: 22px;
+      padding: 10px 16px;
+      font-size: 0.94rem;
+      font-family: inherit;
+      color: #111b21;
+      outline: none;
+      box-shadow: 0 1px 1px rgba(0, 0, 0, 0.06);
+    }
+
+    .wa-send-circle {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--wa-btn);
+      color: #ffffff;
+      border: none;
+      font-size: 1.15rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      box-shadow: 0 2px 6px rgba(0, 168, 132, 0.35);
+      transition: transform 0.12s, background 0.15s;
+    }
+    .wa-send-circle:hover { background: #008f6f; transform: scale(1.04); }
+    .wa-send-circle:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    /* PANNELLI EDITORIALI STANDARD */
     .panel-card {
       background: #fff;
       border: 1px solid var(--border-soft);
@@ -212,11 +522,7 @@
       gap: 16px;
     }
 
-    #editor {
-      height: 280px;
-      background: #fff;
-      font-size: 1rem;
-    }
+    #editor { height: 280px; background: #fff; font-size: 1rem; }
 
     .status-banner {
       margin-top: 16px;
@@ -240,7 +546,6 @@
       color: #92400e;
     }
 
-    /* CHECKBOX PERMESSI */
     .perms-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -262,13 +567,8 @@
       cursor: pointer;
     }
 
-    .perm-item input {
-      width: 17px;
-      height: 17px;
-      accent-color: var(--navy-deep);
-    }
+    .perm-item input { width: 17px; height: 17px; accent-color: var(--navy-deep); }
 
-    /* TABS ARTICOLO VS PAGELLINO SCOLASTICO */
     .mode-tabs {
       display: flex;
       gap: 10px;
@@ -286,7 +586,6 @@
       font-weight: 700;
       font-size: 0.86rem;
       cursor: pointer;
-      transition: all 0.15s;
     }
 
     .mode-tab.active {
@@ -295,7 +594,6 @@
       border-color: var(--gold-primary);
     }
 
-    /* COMPOSITORE PAGELLINO SCOLASTICO */
     .pagella-builder {
       background: #fdfbf7;
       border: 2px solid #cbd5e1;
@@ -320,7 +618,6 @@
       font-family: inherit;
     }
 
-    /* COMPOSITORE CLASSIFICA SPOTIFY */
     .track-row-input {
       display: grid;
       grid-template-columns: 52px 2fr 2fr 90px 2fr 38px;
@@ -341,6 +638,7 @@
       .grid-2, .perms-grid { grid-template-columns: 1fr; }
       .pagella-row-input { grid-template-columns: 1fr 80px; }
       .track-row-input { grid-template-columns: 1fr 1fr; }
+      .wa-msg-bubble { max-width: 90%; }
     }
   </style>
 </head>
@@ -378,7 +676,7 @@
         <span style="font-weight:700; font-size:0.95rem; color:var(--gold-light);">Pannello Redazione</span>
       </div>
       <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
-        <a href="live.html" target="_blank" style="color:#86efac; font-size:0.82rem; font-weight:700; text-decoration:none;">💬 Chat Live ↗</a>
+        <a href="live.html" target="_blank" style="color:#86efac; font-size:0.82rem; font-weight:700; text-decoration:none;">💬 Chat Pubblica ↗</a>
         <a href="index.html" target="_blank" style="color:#cbd5e1; font-size:0.82rem; text-decoration:none;">Home ↗</a>
         <span class="badge-user">✍️ <span id="userDisplay">Redattore</span></span>
         <button type="button" onclick="logout()" class="btn-logout">Esci</button>
@@ -387,48 +685,65 @@
 
     <main class="main-container">
 
-      <!-- 1. REGIA DIRETTA LIVEBLOG -->
-      <div class="panel-card hidden" id="panelLiveblog" style="border-top: 4px solid #075e54;">
-        <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; margin-bottom:16px;">
-          <div>
-            <h2>🎙️ Chat Diretta Liveblog (live.html)</h2>
-            <p style="font-size:0.86rem; color:#6b7280;">Invia messaggi, foto o note vocali nella pagina dedicata <code>live.html</code>.</p>
-          </div>
-          <div id="adminLiveToggleWrap" class="hidden" style="display:flex; align-items:center; gap:10px;">
-            <span id="liveStateBadge" style="font-weight:800; font-size:0.82rem; padding:6px 12px; border-radius:999px; background:#fee2e2; color:#991b1b;">● PAUSA</span>
-            <button type="button" id="toggleLiveBtn" onclick="toggleLiveStatus()" style="background:var(--navy-deep); color:var(--gold-light); border:1px solid var(--gold-primary); padding:8px 14px; border-radius:9px; font-weight:700; cursor:pointer;">
-              Segna "In Diretta"
-            </button>
-          </div>
-        </div>
-
-        <div style="background:#f9fafb; border:1px solid #e5e7eb; border-radius:12px; padding:14px;">
-          <textarea id="liveTextInput" rows="2" placeholder="Scrivi un aggiornamento rapido per la chat live..." style="width:100%; border:1px solid #d1d5db; border-radius:8px; padding:10px; font-family:inherit; margin-bottom:10px;"></textarea>
-
-          <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px;">
-            <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-              <label style="background:#fff; border:1px solid #d1d5db; padding:7px 12px; border-radius:8px; font-size:0.84rem; font-weight:600; cursor:pointer;">
-                📷 Allega Foto
-                <input type="file" id="livePhotoInput" accept="image/*" style="display:none;" onchange="handleLivePhoto(this)" />
-              </label>
-
-              <button type="button" id="recordVoiceBtn" onclick="toggleVoiceRecording()" style="background:#fff; border:1px solid #d1d5db; padding:7px 12px; border-radius:8px; font-size:0.84rem; font-weight:600; cursor:pointer;">
-                🎙️ Registra Vocale
-              </button>
-
-              <span id="mediaPreviewLabel" style="font-size:0.8rem; color:#059669; font-weight:600;"></span>
+      <!-- 1. CHAT DIRETTA LIVEBLOG STILE WHATSAPP (PER GLI INVIATI E LA REDAZIONE) -->
+      <section class="wa-editor-shell hidden" id="panelLiveblog">
+        <div class="wa-ed-header">
+          <div class="wa-ed-head-left">
+            <div class="wa-ed-avatar">
+              <img src="https://www.ermes-umg.it/favicon.ico" alt="Ermes" />
             </div>
+            <div style="min-width:0;">
+              <div class="wa-ed-title">ErmesSanremo • Diretta Live</div>
+              <div class="wa-ed-sub">Scrivi come <strong id="waSenderLabel">Redattore</strong> • Pubblica su live.html</div>
+            </div>
+          </div>
 
-            <button type="button" id="sendLiveMsgBtn" onclick="sendLiveMessage()" style="background:#075e54; color:#fff; border:none; padding:9px 18px; border-radius:9px; font-weight:700; cursor:pointer;">
-              Invia in Chat ➤
+          <div class="wa-ed-actions">
+            <!-- INTERRUTTORE ON/OFF VISIBILE SOLO AGLI ADMIN -->
+            <button type="button" id="toggleLiveBtn" onclick="toggleLiveStatus()" class="wa-ed-pill hidden" style="background:#fee2e2; color:#991b1b; border-color:#fca5a5;">
+              ● PAUSA
             </button>
+            <a href="live.html" target="_blank" class="wa-ed-pill" title="Apri la chat come la vedono i lettori">👁️ Live</a>
+            <button type="button" id="waQuickLogoutBtn" onclick="logout()" class="wa-ed-pill hidden">Esci</button>
           </div>
         </div>
 
-        <div id="adminLiveList" style="margin-top:16px; max-height:240px; overflow-y:auto; display:flex; flex-direction:column; gap:8px;"></div>
-      </div>
+        <!-- FLUSSO MESSAGGI WHATSAPP -->
+        <div class="wa-editor-stream" id="adminLiveList"></div>
 
-      <!-- 2. REGIA TELEVOTO IN HOME (VISIBILE AGLI ADMIN) -->
+        <!-- ANTEPRIMA ALLEGATO PRONTO (FOTO O VOCALE) -->
+        <div class="wa-attachment-bar hidden" id="waAttachmentBar">
+          <span id="mediaPreviewLabel">✅ Allegato pronto</span>
+          <button type="button" onclick="clearPendingAttachment()" style="background:transparent; border:none; color:#b91c1c; font-weight:800; cursor:pointer;">✕ Rimuovi</button>
+        </div>
+
+        <!-- BARRA COMPOSIZIONE INFERIORE IDENTICA A WHATSAPP -->
+        <div class="wa-composer-bar">
+          <label class="wa-icon-btn" title="Allega foto dalla galleria o fotocamera">
+            📎
+            <input type="file" id="livePhotoInput" accept="image/*" style="display:none;" onchange="handleLivePhoto(this)" />
+          </label>
+
+          <input
+            type="text"
+            id="liveTextInput"
+            class="wa-input-pill"
+            placeholder="Scrivi un aggiornamento per la diretta..."
+            autocomplete="off"
+            onkeydown="if(event.key==='Enter'){ event.preventDefault(); sendLiveMessage(); }"
+          />
+
+          <button type="button" id="recordVoiceBtn" class="wa-icon-btn" onclick="toggleVoiceRecording()" title="Registra nota vocale">
+            🎙️
+          </button>
+
+          <button type="button" id="sendLiveMsgBtn" class="wa-send-circle" onclick="sendLiveMessage()" title="Invia in diretta">
+            ➤
+          </button>
+        </div>
+      </section>
+
+      <!-- 2. REGIA TELEVOTO IN HOME (SOLO ADMIN) -->
       <div class="panel-card hidden" id="panelTelevoto" style="border-top: 4px solid var(--gold-primary);">
         <h2>🗳️ Televoto &amp; Sondaggio in Home Page</h2>
         <p style="font-size:0.86rem; color:#6b7280; margin-bottom:16px;">
@@ -520,7 +835,7 @@
           Funzioni abilitate per questo utente:
         </label>
         <div class="perms-grid">
-          <label class="perm-item"><input type="checkbox" id="permLive" checked /> 🎙️ Diretta Liveblog (Chat)</label>
+          <label class="perm-item"><input type="checkbox" id="permLive" checked /> 🎙️ Diretta Liveblog (Chat WhatsApp)</label>
           <label class="perm-item"><input type="checkbox" id="permArticles" /> 📰 Articoli &amp; Pagellino AMP</label>
           <label class="perm-item"><input type="checkbox" id="permSpotify" /> 🎧 Classifica &amp; Playlist Spotify</label>
           <label class="perm-item"><input type="checkbox" id="permAdmin" /> ⚙️ Admin (Televoto + Diretta + Utenti)</label>
@@ -688,9 +1003,18 @@
       }
     };
 
+    const SENDER_COLORS = ["#008069", "#1d4ed8", "#b45309", "#7e22ce", "#be123c", "#0f766e"];
+    function getSenderColor(name) {
+      let sum = 0;
+      for (let i = 0; i < name.length; i++) sum += name.charCodeAt(i);
+      return SENDER_COLORS[sum % SENDER_COLORS.length];
+    }
+
+    let currentUserObj = null;
     let quill = null;
     let currentArticleMode = "standard";
     let isLiveActive = false;
+    let lastLiveHash = "";
     let pendingImageBase64 = "";
     let pendingAudioBase64 = "";
     let mediaRecorder = null;
@@ -733,6 +1057,7 @@
     }
 
     function enterDashboard(user) {
+      currentUserObj = user;
       document.getElementById("loginScreen").classList.add("hidden");
       document.getElementById("dashboardScreen").classList.remove("hidden");
 
@@ -740,15 +1065,24 @@
       const perms = user.permissions || { live: true, articles: false, spotify: false, admin: false };
 
       document.getElementById("userDisplay").innerText = displayName;
+      document.getElementById("waSenderLabel").innerText = displayName;
       document.getElementById("artAutore").value = displayName;
       document.getElementById("artAutoreLink").value = user.link || findAuthorUrl(displayName);
+
+      // Se l'utente ha SOLO la livechat, attiva la modalità WhatsApp a schermo intero!
+      const isOnlyLive = perms.live && !perms.articles && !perms.spotify && !perms.admin;
+      if (isOnlyLive) {
+        document.body.classList.add("only-live-mode");
+        document.getElementById("waQuickLogoutBtn").classList.remove("hidden");
+      }
 
       if (perms.live || perms.admin) {
         document.getElementById("panelLiveblog").classList.remove("hidden");
         if (perms.admin) {
-          document.getElementById("adminLiveToggleWrap").classList.remove("hidden");
+          document.getElementById("toggleLiveBtn").classList.remove("hidden");
         }
-        loadAdminLiveState();
+        loadAdminLiveState(true);
+        setInterval(() => loadAdminLiveState(false), 4500);
       }
 
       if (perms.spotify || perms.admin) {
@@ -840,7 +1174,7 @@
       } else {
         errBox.innerText = workerReached
           ? "Credenziali non valide."
-          : "Worker Cloudflare non ancora aggiornato (aggiorna worker.js o entra con admin / admin123).";
+          : "Worker Cloudflare non ancora aggiornato.";
         errBox.classList.remove("hidden");
       }
     });
@@ -848,6 +1182,195 @@
     function logout() {
       sessionStorage.removeItem("ermesanremo_user");
       location.reload();
+    }
+
+    // --- CHAT LIVEBLOG STILE WHATSAPP PER AUTORI ---
+    async function loadAdminLiveState(forceScroll = false) {
+      try {
+        const res = await fetch(`${LIVE_WORKER_URL}/status?t=${Date.now()}`);
+        if (!res.ok) return;
+        const data = await res.json();
+        isLiveActive = !!data.active;
+        updateLiveToggleUI();
+
+        const msgs = data.messages || [];
+        const currentHash = JSON.stringify(msgs.map(m => [m.id, m.reactions]));
+        if (currentHash === lastLiveHash && !forceScroll) return;
+
+        const list = document.getElementById("adminLiveList");
+        const isAtBottom = list.scrollHeight - list.scrollTop - list.clientHeight < 120;
+        lastLiveHash = currentHash;
+
+        const myName = (currentUserObj?.name || "").trim().toLowerCase();
+        const isAdmin = !!(currentUserObj?.permissions?.admin);
+
+        let html = `
+          <div class="wa-sys-banner">
+            🔒 Sei nella chat live della redazione. I messaggi che invii qui appaiono istantaneamente su <strong>live.html</strong>!
+          </div>
+        `;
+
+        if (msgs.length === 0) {
+          html += `
+            <div class="wa-sys-banner" style="background:#ffffff;">
+              Nessun messaggio ancora inviato. Scrivi qui sotto per aprire la diretta! 👇
+            </div>
+          `;
+        } else {
+          html += msgs.map(m => {
+            const isMine = (m.author || "").trim().toLowerCase() === myName;
+            const rowClass = isMine ? "outgoing" : "incoming";
+            const color = getSenderColor(m.author || "Redazione");
+            const canDelete = isMine || isAdmin;
+
+            return `
+              <div class="wa-row ${rowClass}">
+                <div class="wa-msg-bubble">
+                  ${!isMine ? `<div class="wa-msg-author" style="color:${color};">${escapeHtml(m.author)}</div>` : ""}
+                  ${m.image ? `<img class="wa-msg-img" src="${m.image}" alt="Foto" loading="lazy" />` : ""}
+                  ${m.audio ? `<audio class="wa-msg-audio" controls preload="none" src="${m.audio}"></audio>` : ""}
+                  ${m.text ? `<div class="wa-msg-text">${escapeHtml(m.text)}</div>` : ""}
+                  <div class="wa-msg-meta">
+                    <span>❤️ ${m.reactions?.heart || 0} 🔥 ${m.reactions?.fire || 0}</span>
+                    <span>${escapeHtml(m.time)}</span>
+                    ${isMine ? `<span class="wa-ticks">✓✓</span>` : ""}
+                    ${canDelete ? `<button type="button" class="wa-del-icon" onclick="deleteLiveMsg('${m.id}')" title="Elimina messaggio">🗑️</button>` : ""}
+                  </div>
+                </div>
+              </div>
+            `;
+          }).join("");
+        }
+
+        list.innerHTML = html;
+        if (isAtBottom || forceScroll) {
+          list.scrollTop = list.scrollHeight;
+        }
+      } catch (e) {}
+    }
+
+    function updateLiveToggleUI() {
+      const btn = document.getElementById("toggleLiveBtn");
+      if (!btn) return;
+      if (isLiveActive) {
+        btn.style.background = "#dcfce7";
+        btn.style.color = "#166534";
+        btn.style.borderColor = "#86efac";
+        btn.innerText = "● IN DIRETTA (Spegni)";
+      } else {
+        btn.style.background = "#fee2e2";
+        btn.style.color = "#991b1b";
+        btn.style.borderColor = "#fca5a5";
+        btn.innerText = "● PAUSA (Attiva)";
+      }
+    }
+
+    async function toggleLiveStatus() {
+      const newState = !isLiveActive;
+      await fetch(`${LIVE_WORKER_URL}/toggle`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ active: newState })
+      });
+      isLiveActive = newState;
+      updateLiveToggleUI();
+    }
+
+    function clearPendingAttachment() {
+      pendingImageBase64 = "";
+      pendingAudioBase64 = "";
+      document.getElementById("livePhotoInput").value = "";
+      document.getElementById("waAttachmentBar").classList.add("hidden");
+    }
+
+    function handleLivePhoto(input) {
+      const file = input.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement("canvas");
+          const maxW = 900;
+          const scale = Math.min(1, maxW / img.width);
+          canvas.width = img.width * scale;
+          canvas.height = img.height * scale;
+          canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+          pendingImageBase64 = canvas.toDataURL("image/jpeg", 0.72);
+          document.getElementById("mediaPreviewLabel").innerText = "📷 Foto allegata pronta per l'invio";
+          document.getElementById("waAttachmentBar").classList.remove("hidden");
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    async function toggleVoiceRecording() {
+      const btn = document.getElementById("recordVoiceBtn");
+      if (!mediaRecorder || mediaRecorder.state === "inactive") {
+        try {
+          const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+          audioChunks = [];
+          mediaRecorder = new MediaRecorder(stream);
+          mediaRecorder.ondataavailable = e => { if (e.data.size > 0) audioChunks.push(e.data); };
+          mediaRecorder.onstop = () => {
+            const blob = new Blob(audioChunks, { type: mediaRecorder.mimeType || "audio/webm" });
+            const reader = new FileReader();
+            reader.onloadend = () => {
+              pendingAudioBase64 = reader.result;
+              document.getElementById("mediaPreviewLabel").innerText = "🎙️ Nota vocale registrata e pronta";
+              document.getElementById("waAttachmentBar").classList.remove("hidden");
+            };
+            reader.readAsDataURL(blob);
+            stream.getTracks().forEach(t => t.stop());
+          };
+          mediaRecorder.start();
+          btn.classList.add("recording");
+          btn.innerText = "⏹️";
+        } catch (err) {
+          alert("Permesso microfono negato o non disponibile.");
+        }
+      } else {
+        mediaRecorder.stop();
+        btn.classList.remove("recording");
+        btn.innerText = "🎙️";
+      }
+    }
+
+    async function sendLiveMessage() {
+      const inputEl = document.getElementById("liveTextInput");
+      const text = inputEl.value.trim();
+      const author = document.getElementById("userDisplay").innerText || "Redazione Ermes";
+      if (!text && !pendingImageBase64 && !pendingAudioBase64) return;
+
+      const btn = document.getElementById("sendLiveMsgBtn");
+      btn.disabled = true;
+
+      try {
+        await fetch(`${LIVE_WORKER_URL}/message`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            author,
+            text,
+            image: pendingImageBase64,
+            audio: pendingAudioBase64
+          })
+        });
+
+        inputEl.value = "";
+        clearPendingAttachment();
+        loadAdminLiveState(true);
+      } finally {
+        btn.disabled = false;
+        inputEl.focus();
+      }
+    }
+
+    async function deleteLiveMsg(id) {
+      if (!confirm("Eliminare questo messaggio dalla diretta?")) return;
+      await fetch(`${LIVE_WORKER_URL}/message?id=${id}`, { method: "DELETE" });
+      loadAdminLiveState(false);
     }
 
     // --- TELEVOTO IN HOME (ADMIN) ---
@@ -892,13 +1415,7 @@
             ? "✅ Televoto pubblicato e visibile ora su index.html!"
             : "✅ Televoto nascosto dalla Home Page.";
           statusEl.classList.remove("hidden");
-        } else {
-          throw new Error("Errore salvataggio televoto");
         }
-      } catch (e) {
-        statusEl.className = "status-banner status-err";
-        statusEl.innerText = "Errore nel salvataggio (verifica di aver deployato il nuovo worker.js).";
-        statusEl.classList.remove("hidden");
       } finally {
         btn.disabled = false;
       }
@@ -1052,158 +1569,11 @@
           statusEl.className = "status-banner status-ok";
           statusEl.innerText = "✅ Classifica e Playlist Spotify aggiornate in tempo reale sulla Home!";
           statusEl.classList.remove("hidden");
-        } else {
-          throw new Error("Errore salvataggio");
         }
-      } catch (err) {
-        statusEl.className = "status-banner status-err";
-        statusEl.innerText = "Errore nel salvataggio su Cloudflare.";
-        statusEl.classList.remove("hidden");
       } finally {
         btn.disabled = false;
         btn.innerText = "💾 Pubblica Classifica & Playlist su Home";
       }
-    }
-
-    // --- LIVEBLOG ---
-    async function loadAdminLiveState() {
-      try {
-        const res = await fetch(`${LIVE_WORKER_URL}/status?t=${Date.now()}`);
-        if (!res.ok) return;
-        const data = await res.json();
-        isLiveActive = !!data.active;
-        updateLiveToggleUI();
-
-        const list = document.getElementById("adminLiveList");
-        const msgs = (data.messages || []).slice().reverse();
-        list.innerHTML = msgs.map(m => `
-          <div style="display:flex; align-items:center; justify-content:space-between; background:#f8fafc; border:1px solid #e2e8f0; padding:8px 12px; border-radius:8px; font-size:0.84rem;">
-            <div>
-              <strong>${m.author}</strong> (${m.time}): ${m.text || ""} ${m.image ? "📷 [Foto]" : ""} ${m.audio ? "🎙️ [Vocale]" : ""}
-            </div>
-            <button type="button" onclick="deleteLiveMsg('${m.id}')" style="background:#fee2e2; color:#b91c1c; border:none; padding:4px 8px; border-radius:6px; font-weight:700; cursor:pointer;">Elimina</button>
-          </div>
-        `).join("");
-      } catch (e) {}
-    }
-
-    function updateLiveToggleUI() {
-      const badge = document.getElementById("liveStateBadge");
-      const btn = document.getElementById("toggleLiveBtn");
-      if (!badge || !btn) return;
-      if (isLiveActive) {
-        badge.style.background = "#dcfce7";
-        badge.style.color = "#166534";
-        badge.innerText = "● IN DIRETTA";
-        btn.innerText = "Metti in Pausa";
-      } else {
-        badge.style.background = "#fee2e2";
-        badge.style.color = "#991b1b";
-        badge.innerText = "● PAUSA";
-        btn.innerText = "Segna \"In Diretta\"";
-      }
-    }
-
-    async function toggleLiveStatus() {
-      const newState = !isLiveActive;
-      await fetch(`${LIVE_WORKER_URL}/toggle`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ active: newState })
-      });
-      isLiveActive = newState;
-      updateLiveToggleUI();
-    }
-
-    function handleLivePhoto(input) {
-      const file = input.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = (e) => {
-        const img = new Image();
-        img.onload = () => {
-          const canvas = document.createElement("canvas");
-          const maxW = 900;
-          const scale = Math.min(1, maxW / img.width);
-          canvas.width = img.width * scale;
-          canvas.height = img.height * scale;
-          canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
-          pendingImageBase64 = canvas.toDataURL("image/jpeg", 0.72);
-          document.getElementById("mediaPreviewLabel").innerText = "✅ Foto pronta per l'invio";
-        };
-        img.src = e.target.result;
-      };
-      reader.readAsDataURL(file);
-    }
-
-    async function toggleVoiceRecording() {
-      const btn = document.getElementById("recordVoiceBtn");
-      if (!mediaRecorder || mediaRecorder.state === "inactive") {
-        try {
-          const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-          audioChunks = [];
-          mediaRecorder = new MediaRecorder(stream);
-          mediaRecorder.ondataavailable = e => { if (e.data.size > 0) audioChunks.push(e.data); };
-          mediaRecorder.onstop = () => {
-            const blob = new Blob(audioChunks, { type: mediaRecorder.mimeType || "audio/webm" });
-            const reader = new FileReader();
-            reader.onloadend = () => {
-              pendingAudioBase64 = reader.result;
-              document.getElementById("mediaPreviewLabel").innerText = "✅ Vocale registrato e pronto!";
-            };
-            reader.readAsDataURL(blob);
-            stream.getTracks().forEach(t => t.stop());
-          };
-          mediaRecorder.start();
-          btn.style.background = "#fee2e2";
-          btn.style.color = "#b91c1c";
-          btn.innerText = "⏹️ Stop Registrazione";
-        } catch (err) {
-          alert("Permesso microfono negato o non disponibile.");
-        }
-      } else {
-        mediaRecorder.stop();
-        btn.style.background = "#fff";
-        btn.style.color = "#111827";
-        btn.innerText = "🎙️ Registra Vocale";
-      }
-    }
-
-    async function sendLiveMessage() {
-      const text = document.getElementById("liveTextInput").value.trim();
-      const author = document.getElementById("userDisplay").innerText || "Redazione Ermes";
-      if (!text && !pendingImageBase64 && !pendingAudioBase64) return;
-
-      const btn = document.getElementById("sendLiveMsgBtn");
-      btn.disabled = true;
-      btn.innerText = "Invio...";
-
-      try {
-        await fetch(`${LIVE_WORKER_URL}/message`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            author,
-            text,
-            image: pendingImageBase64,
-            audio: pendingAudioBase64
-          })
-        });
-
-        document.getElementById("liveTextInput").value = "";
-        document.getElementById("mediaPreviewLabel").innerText = "";
-        pendingImageBase64 = "";
-        pendingAudioBase64 = "";
-        loadAdminLiveState();
-      } finally {
-        btn.disabled = false;
-        btn.innerText = "Invia in Chat ➤";
-      }
-    }
-
-    async function deleteLiveMsg(id) {
-      await fetch(`${LIVE_WORKER_URL}/message?id=${id}`, { method: "DELETE" });
-      loadAdminLiveState();
     }
 
     // --- COMPOSITORE ARTICOLO & PAGELLINO SCOLASTICO ---
