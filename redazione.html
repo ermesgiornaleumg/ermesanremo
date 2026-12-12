@@ -339,51 +339,51 @@
         </div>
       </div>
 
-      <!-- PANNELLO GESTIONE ACCESSI UTENTI (VISIBILE SOLO AGLI ADMIN) -->
-<div class="panel-card hidden" id="adminUsersCard" style="border-top: 4px solid var(--navy-deep);">
-  <h2>👥 Gestione Accessi Redazione</h2>
-  <p style="font-size:0.86rem; color:#6b7280; margin-bottom:16px;">
-    Crea, visualizza o rimuovi gli account dei ragazzi abilitati alla diretta e agli articoli di ErmesSanremo.
-  </p>
+      <!-- 3. PANNELLO GESTIONE ACCESSI UTENTI (VISIBILE SOLO AGLI ADMIN) -->
+      <div class="panel-card hidden" id="adminUsersCard" style="border-top: 4px solid var(--navy-deep);">
+        <h2>👥 Gestione Accessi Redazione</h2>
+        <p style="font-size:0.86rem; color:#6b7280; margin-bottom:16px;">
+          Crea, visualizza o rimuovi gli account dei ragazzi abilitati alla diretta e agli articoli di ErmesSanremo.
+        </p>
 
-  <div class="grid-2" style="margin-bottom:12px;">
-    <div class="field" style="margin-bottom:0;">
-      <label>Nome e Cognome (firma)</label>
-      <input type="text" id="newUserName" placeholder="Es. Sara Neri" />
-    </div>
-    <div class="field" style="margin-bottom:0;">
-      <label>Username di accesso</label>
-      <input type="text" id="newUserLogin" placeholder="Es. sara.neri" />
-    </div>
-  </div>
+        <div class="grid-2" style="margin-bottom:12px;">
+          <div class="field" style="margin-bottom:0;">
+            <label>Nome e Cognome (firma)</label>
+            <input type="text" id="newUserName" placeholder="Es. Alessia Screnci" />
+          </div>
+          <div class="field" style="margin-bottom:0;">
+            <label>Username di accesso</label>
+            <input type="text" id="newUserLogin" placeholder="Es. alessia.screnci" />
+          </div>
+        </div>
 
-  <div class="grid-2" style="margin-bottom:14px;">
-    <div class="field" style="margin-bottom:0;">
-      <label>Password</label>
-      <input type="text" id="newUserPass" placeholder="Es. sanremo2026" />
-    </div>
-    <div class="field" style="margin-bottom:0;">
-      <label>Ruolo</label>
-      <select id="newUserRole">
-        <option value="Redattore">Redattore</option>
-        <option value="Inviato Live">Inviato Live</option>
-        <option value="Admin">Admin</option>
-      </select>
-    </div>
-  </div>
+        <div class="grid-2" style="margin-bottom:14px;">
+          <div class="field" style="margin-bottom:0;">
+            <label>Password</label>
+            <input type="text" id="newUserPass" placeholder="Es. sanremo2026" />
+          </div>
+          <div class="field" style="margin-bottom:0;">
+            <label>Ruolo</label>
+            <select id="newUserRole">
+              <option value="Redattore">Redattore</option>
+              <option value="Inviato Live">Inviato Live</option>
+              <option value="Admin">Admin</option>
+            </select>
+          </div>
+        </div>
 
-  <button type="button" onclick="createRedazioneUser()" class="btn-primary" style="width:auto; padding:10px 20px;">
-    ➕ Crea Accesso Utente
-  </button>
+        <button type="button" onclick="createRedazioneUser()" class="btn-primary" style="width:auto; padding:10px 20px;">
+          ➕ Crea Accesso Utente
+        </button>
 
-  <div id="usersListBox" style="margin-top:18px; display:flex; flex-direction:column; gap:8px;"></div>
-</div>
+        <div id="usersListBox" style="margin-top:18px; display:flex; flex-direction:column; gap:8px;"></div>
+      </div>
 
-      <!-- 3. FORM CREAZIONE ARTICOLO AMP -->
+      <!-- 4. FORM CREAZIONE ARTICOLO AMP -->
       <div class="panel-card">
         <h2>Nuovo Articolo o Pagella (Formato ⚡ AMP)</h2>
         <p style="font-size:0.88rem; color:#6b7280; margin-bottom:20px;">
-          Compila i campi: verrà generata automaticamente la pagina AMP dedicata in <code>articoli/</code> e aggiornata la Home.
+          Compila i campi: verrà generata automaticamente la pagina AMP dedicata in <code>articoli/</code> con il link alla pagina autore su <code>ermes-umg.it</code>.
         </p>
 
         <div class="grid-2">
@@ -416,28 +416,33 @@
         <div class="grid-2">
           <div class="field">
             <label for="artAutore">Firma Autore *</label>
-            <input type="text" id="artAutore" placeholder="Nome e Cognome" />
+            <input type="text" id="artAutore" placeholder="Nome e Cognome" oninput="autoFillAuthorLink()" />
           </div>
 
           <div class="field">
-            <label for="artImmagine">Link Immagine di Copertina (opzionale)</label>
-            <input type="url" id="artImmagine" placeholder="https://..." />
+            <label for="artAutoreLink">Link Pagina Autore (ermes-umg.it)</label>
+            <input type="url" id="artAutoreLink" placeholder="https://www.ermes-umg.it/p/..." />
           </div>
         </div>
 
         <div class="grid-2">
           <div class="field">
-            <label for="artVoto">Box Voto / Giudizio Finale (opzionale)</label>
-            <input type="text" id="artVoto" placeholder="Es. Voto medio serata: 7.5 / 10" />
+            <label for="artImmagine">Link Immagine di Copertina (opzionale)</label>
+            <input type="url" id="artImmagine" placeholder="https://..." />
           </div>
 
           <div class="field">
-            <label for="artInEvidenza">Posizione in Home Page</label>
-            <select id="artInEvidenza">
-              <option value="true">Metti in Apertura (Articolo Principale)</option>
-              <option value="false">Aggiungi nelle Ultime dal Festival</option>
-            </select>
+            <label for="artVoto">Box Voto / Giudizio Finale (opzionale)</label>
+            <input type="text" id="artVoto" placeholder="Es. Voto medio serata: 7.5 / 10" />
           </div>
+        </div>
+
+        <div class="field">
+          <label for="artInEvidenza">Posizione in Home Page</label>
+          <select id="artInEvidenza">
+            <option value="true">Metti in Apertura (Articolo Principale)</option>
+            <option value="false">Aggiungi nelle Ultime dal Festival</option>
+          </select>
         </div>
 
         <div class="field">
@@ -460,6 +465,41 @@
     const REPO_OWNER = "ermesgiornaleumg";
     const REPO_NAME = "ermesanremo";
 
+    // Mappa ufficiale pagine autore su ermes-umg.it
+    const AUTHOR_PAGES = {
+      "alessia screnci": "https://www.ermes-umg.it/p/alessia-screnci.html",
+      "elisabeth rosanò": "https://www.ermes-umg.it/p/elisabeth-rosano.html",
+      "giulia d'agostino": "https://www.ermes-umg.it/p/giulia-dagostino.html",
+      "alessio carmine mancuso": "https://www.ermes-umg.it/p/box-autore.html",
+      "maria virginia la croce": "https://www.ermes-umg.it/p/maria-virginia-lacroce.html",
+      "giuseppe agostino": "https://www.ermes-umg.it/p/giuseppe-agostino.html",
+      "thomas le pera": "https://www.ermes-umg.it/p/thomas-la-pera.html",
+      "niccolò ruscelli": "https://www.ermes-umg.it/p/niccolo-ruscelli.html",
+      "aurelia mangone": "https://www.ermes-umg.it/p/aurelia-mangone.html",
+      "veronica vecchio": "https://www.ermes-umg.it/p/veronica-vecchio.html",
+      "riccardo mangone": "https://www.ermes-umg.it/p/riccardo-mangone.html",
+      "benedetta punturiero": "https://www.ermes-umg.it/p/benedetta-punturiero.html",
+      "domenica pia leuzzi": "https://www.ermes-umg.it/p/domenica-pia-leuzzi.html",
+      "chiara navarra": "https://www.ermes-umg.it/p/chiara-navarra.html",
+      "antongiulio iorfida": "https://www.ermes-umg.it/p/antongiulio-iofida.html",
+      "lara cosentino": "https://www.ermes-umg.it/p/lara-cosentino.html",
+      "francesca romeo": "https://www.ermes-umg.it/p/francesca-romeo.html",
+      "bruno rachiele": "https://www.ermes-umg.it/p/bruno-rachiele.html"
+    };
+
+    function findAuthorUrl(name) {
+      if (!name) return "";
+      return AUTHOR_PAGES[name.trim().toLowerCase()] || "";
+    }
+
+    function autoFillAuthorLink() {
+      const nameVal = document.getElementById("artAutore").value;
+      const found = findAuthorUrl(nameVal);
+      if (found) {
+        document.getElementById("artAutoreLink").value = found;
+      }
+    }
+
     let quill = null;
     let isLiveActive = false;
     let pendingImageBase64 = "";
@@ -473,7 +513,7 @@
         if (typeof Quill !== "undefined") {
           quill = new Quill('#editor', {
             theme: 'snow',
-            placeholder: 'Scrivi qui il testo dell\'articolo o le pagelle...',
+            placeholder: 'Scrivi qui il testo dell'articolo o le pagelle...',
             modules: {
               toolbar: [
                 [{ header: [2, 3, false] }],
@@ -491,15 +531,19 @@
     }
 
     function enterDashboard(user) {
-      // 1. Mostra SUBITO la dashboard prima di qualsiasi altra operazione
       document.getElementById("loginScreen").classList.add("hidden");
       document.getElementById("dashboardScreen").classList.remove("hidden");
 
       const displayName = user.name || user.username;
-      document.getElementById("userDisplay").innerText = displayName;
+      document.getElementById("userDisplay").innerText = `${displayName} (${user.role || "Redattore"})`;
       document.getElementById("artAutore").value = displayName;
+      document.getElementById("artAutoreLink").value = user.link || findAuthorUrl(displayName);
 
-      // 2. Inizializza editor e carica stato liveblog in sicurezza
+      if (user.role === "Admin") {
+        document.getElementById("adminUsersCard").classList.remove("hidden");
+        loadRedazioneUsers();
+      }
+
       initEditor();
       loadAdminLiveState();
     }
@@ -527,7 +571,7 @@
       alert("Token salvato su questo dispositivo!");
     }
 
-   // LOGIN REDAZIONE CON VERIFICA SU CLOUDFLARE KV
+    // LOGIN REDAZIONE CON VERIFICA SU CLOUDFLARE KV
     document.getElementById("loginForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       const username = document.getElementById("username").value.trim().toLowerCase();
@@ -562,24 +606,12 @@
       }
     });
 
-    function enterDashboard(user) {
-      document.getElementById("loginScreen").classList.add("hidden");
-      document.getElementById("dashboardScreen").classList.remove("hidden");
-
-      const displayName = user.name || user.username;
-      document.getElementById("userDisplay").innerText = `${displayName} (${user.role || "Redattore"})`;
-      document.getElementById("artAutore").value = displayName;
-
-      // Mostra gestione utenti solo agli Admin
-      if (user.role === "Admin") {
-        document.getElementById("adminUsersCard").classList.remove("hidden");
-        loadRedazioneUsers();
-      }
-
-      initEditor();
-      loadAdminLiveState();
+    function logout() {
+      sessionStorage.removeItem("ermesanremo_user");
+      location.reload();
     }
 
+    // --- GESTIONE UTENTI REDAZIONE (SOLO ADMIN) ---
     async function loadRedazioneUsers() {
       try {
         const res = await fetch(`${LIVE_WORKER_URL}/users?t=${Date.now()}`);
@@ -745,7 +777,8 @@
 
     async function sendLiveMessage() {
       const text = document.getElementById("liveTextInput").value.trim();
-      const author = document.getElementById("userDisplay").innerText || "Redazione Ermes";
+      const rawAuthor = document.getElementById("userDisplay").innerText || "Redazione Ermes";
+      const author = rawAuthor.replace(/\s*\(.*?\)\s*$/, "");
       if (!text && !pendingImageBase64 && !pendingAudioBase64) return;
 
       const btn = document.getElementById("sendLiveMsgBtn");
@@ -785,7 +818,7 @@
       return text
         .toString()
         .normalize("NFD")
-        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/[̀-ͯ]/g, "")
         .toLowerCase()
         .trim()
         .replace(/[^a-z0-9]+/g, "-")
@@ -808,6 +841,10 @@
       const safeDate = escapeHtml(art.data);
       const safeVoto = escapeHtml(art.voto);
       const canonicalUrl = `https://sanremo.ermes-umg.it/articoli/${art.slug}.html`;
+
+      const authorHtml = art.autore_link
+        ? `Scritto da: <a href="${escapeHtml(art.autore_link)}" target="_blank" rel="noopener" style="color:var(--navy-deep); text-decoration:underline; font-weight:700;">${safeAuthor}</a>`
+        : `Scritto da: <strong>${safeAuthor}</strong>`;
 
       const imgBlock = art.immagine
         ? `<div class="cover-box"><amp-img src="${escapeHtml(art.immagine)}" width="1200" height="675" layout="responsive" alt="${safeTitle}"></amp-img></div>`
@@ -890,7 +927,7 @@
       <h1 class="article-title">${safeTitle}</h1>
       <p class="article-subtitle">${safeSub}</p>
       <div class="byline-bar">
-        <div>Di <strong>${safeAuthor}</strong></div>
+        <div>${authorHtml}</div>
         <div>${safeDate} • Redazione Ermes UMG</div>
       </div>
       ${imgBlock}
@@ -962,6 +999,7 @@
       const categoria = document.getElementById("artCategoria").value;
       const sottotitolo = document.getElementById("artSottotitolo").value.trim();
       const autore = document.getElementById("artAutore").value.trim();
+      const autoreLink = document.getElementById("artAutoreLink").value.trim() || findAuthorUrl(autore);
       const immagine = document.getElementById("artImmagine").value.trim();
       const voto = document.getElementById("artVoto").value.trim();
       const inEvidenza = document.getElementById("artInEvidenza").value === "true";
@@ -994,6 +1032,7 @@
           titolo,
           sottotitolo,
           autore,
+          autore_link: autoreLink,
           data: oggi,
           immagine,
           contenuto_html: contenutoHtml,
