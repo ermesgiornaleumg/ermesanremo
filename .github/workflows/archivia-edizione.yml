@@ -1,0 +1,36 @@
+name: Archivia Edizione Sanremo
+
+on:
+  workflow_dispatch:
+    inputs:
+      anno:
+        description: 'Cartella anno di archivio (es. 2026)'
+        required: true
+        default: '2026'
+
+permissions:
+  contents: write
+
+jobs:
+  archivia:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Scarica il repository
+        uses: actions/checkout@v4
+
+      - name: Sposta i file in archivio
+        run: |
+          DEST="archivio/${{ github.event.inputs.anno }}"
+          mkdir -p "$DEST"
+          for item in index.html foto liveblog serate sondaggio; do
+            if [ -e "$item" ]; then
+              git mv "$item" "$DEST/"
+            fi
+          done
+
+      - name: Salva modifiche su GitHub
+        run: |
+          git config user.name "Ermes Bot"
+          git config user.email "bot@ermes-umg.it"
+          git commit -m "Archiviata edizione Sanremo ${{ github.event.inputs.anno }}" || exit 0
+          git push
