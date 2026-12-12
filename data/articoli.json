@@ -1,0 +1,16 @@
+{
+  "articoli": [
+    {
+      "id": "benvenuto-ermesanremo",
+      "in_evidenza": true,
+      "categoria": "In Primo Piano",
+      "titolo": "Benvenuti su ErmesSanremo: al via lo speciale della redazione universitaria",
+      "sottotitolo": "Recensioni, pagelle delle cinque serate, retroscena, analisi dei testi e curiosità dal Teatro Ariston raccontate dagli studenti dell'Università Magna Græcia.",
+      "autore": "Redazione Ermes UMG",
+      "data": "Speciale Festival",
+      "immagine": "",
+      "contenuto_html": "<p>Anche quest'anno la redazione di <strong>Ermes — Giornale Universitario</strong> accende i riflettori sul Festival di Sanremo con una sezione interamente dedicata alla kermesse musicale più seguita d'Italia.</p><blockquote>\"Dalle pagelle a caldo dopo ogni serata fino all'analisi dei testi e dei fenomeni social: il Festival raccontato con lo sguardo degli studenti UMG.\"</blockquote><p>Tutti gli articoli e le pagelle di questa edizione sono realizzati in formato <strong>AMP</strong> per garantire un caricamento istantaneo da smartphone durante le dirette serali.</p>",
+      "voto": ""
+    }
+  ]
+}
