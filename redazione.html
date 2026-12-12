@@ -527,46 +527,113 @@
       alert("Token salvato su questo dispositivo!");
     }
 
-    // LOGIN REDAZIONE (Admin + Redattori Ermes UMG)
-    document.getElementById("loginForm").addEventListener("submit", (e) => {
+   // LOGIN REDAZIONE CON VERIFICA SU CLOUDFLARE KV
+    document.getElementById("loginForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       const username = document.getElementById("username").value.trim().toLowerCase();
       const password = document.getElementById("password").value.trim();
       const errBox = document.getElementById("loginError");
+      const btn = document.getElementById("loginBtn");
 
       errBox.classList.add("hidden");
+      btn.disabled = true;
+      btn.innerText = "Accesso in corso...";
 
-      const accounts = {
-        "admin": { pass: "admin123", name: "Direzione Ermes UMG", role: "Admin" },
-        "bruno.rachiele": { pass: "admin123", name: "Bruno Rachiele", role: "Admin" },
-        "autore1": { pass: "pass123", name: "Marco Rossi", role: "Redattore" },
-        "autore2": { pass: "pass123", name: "Giulia Bianchi", role: "Redattore" },
-        "autore3": { pass: "pass123", name: "Luca Verdi", role: "Redattore" }
-      };
+      try {
+        const res = await fetch(`${LIVE_WORKER_URL}/login`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ username, password })
+        });
+        const data = await res.json();
 
-      let matchedUser = null;
-
-      if (accounts[username] && accounts[username].pass === password) {
-        matchedUser = { username, name: accounts[username].name, role: accounts[username].role };
-      } else if (username.length >= 3 && (password === "pass123" || password === "ermes2026")) {
-        const formattedName = username
-          .split(".")
-          .map(p => p.charAt(0).toUpperCase() + p.slice(1))
-          .join(" ");
-        matchedUser = { username, name: formattedName, role: "Redattore" };
-      }
-
-      if (matchedUser) {
-        sessionStorage.setItem("ermesanremo_user", JSON.stringify(matchedUser));
-        enterDashboard(matchedUser);
-      } else {
+        if (res.ok && data.success && data.user) {
+          sessionStorage.setItem("ermesanremo_user", JSON.stringify(data.user));
+          enterDashboard(data.user);
+        } else {
+          errBox.classList.remove("hidden");
+        }
+      } catch (err) {
+        errBox.innerText = "Errore di connessione con il server.";
         errBox.classList.remove("hidden");
+      } finally {
+        btn.disabled = false;
+        btn.innerText = "Accedi alla Redazione";
       }
     });
 
-    function logout() {
-      sessionStorage.removeItem("ermesanremo_user");
-      location.reload();
+    function enterDashboard(user) {
+      document.getElementById("loginScreen").classList.add("hidden");
+      document.getElementById("dashboardScreen").classList.remove("hidden");
+
+      const displayName = user.name || user.username;
+      document.getElementById("userDisplay").innerText = `${displayName} (${user.role || "Redattore"})`;
+      document.getElementById("artAutore").value = displayName;
+
+      // Mostra gestione utenti solo agli Admin
+      if (user.role === "Admin") {
+        document.getElementById("adminUsersCard").classList.remove("hidden");
+        loadRedazioneUsers();
+      }
+
+      initEditor();
+      loadAdminLiveState();
+    }
+
+    async function loadRedazioneUsers() {
+      try {
+        const res = await fetch(`${LIVE_WORKER_URL}/users?t=${Date.now()}`);
+        if (!res.ok) return;
+        const data = await res.json();
+        const box = document.getElementById("usersListBox");
+        const users = data.users || [];
+
+        if (users.length === 0) {
+          box.innerHTML = `<p style="font-size:0.84rem; color:#6b7280;">Nessun utente aggiuntivo creato. Usa il modulo qui sopra per aggiungere i ragazzi.</p>`;
+          return;
+        }
+
+        box.innerHTML = users.map(u => `
+          <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; background:#f8fafc; border:1px solid #e2e8f0; padding:10px 14px; border-radius:9px; font-size:0.86rem;">
+            <div>
+              <strong>${u.name}</strong> • User: <code>${u.username}</code> • Pass: <code>${u.pass}</code> <span style="background:#e0e7ff; color:#1e3a8a; padding:2px 8px; border-radius:999px; font-size:0.74rem; font-weight:700;">${u.role}</span>
+            </div>
+            <button type="button" onclick="deleteRedazioneUser('${u.username}')" style="background:#fee2e2; color:#b91c1c; border:none; padding:5px 10px; border-radius:6px; font-weight:700; cursor:pointer;">Rimuovi</button>
+          </div>
+        `).join("");
+      } catch (e) {}
+    }
+
+    async function createRedazioneUser() {
+      const name = document.getElementById("newUserName").value.trim();
+      const username = document.getElementById("newUserLogin").value.trim().toLowerCase();
+      const password = document.getElementById("newUserPass").value.trim();
+      const role = document.getElementById("newUserRole").value;
+
+      if (!name || !username || !password) {
+        return alert("Compila Nome, Username e Password.");
+      }
+
+      const res = await fetch(`${LIVE_WORKER_URL}/users`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name, username, password, role })
+      });
+
+      if (res.ok) {
+        document.getElementById("newUserName").value = "";
+        document.getElementById("newUserLogin").value = "";
+        document.getElementById("newUserPass").value = "";
+        loadRedazioneUsers();
+      } else {
+        alert("Errore nella creazione dell'utente.");
+      }
+    }
+
+    async function deleteRedazioneUser(username) {
+      if (!confirm(`Vuoi davvero eliminare l'accesso di ${username}?`)) return;
+      await fetch(`${LIVE_WORKER_URL}/users?username=${encodeURIComponent(username)}`, { method: "DELETE" });
+      loadRedazioneUsers();
     }
 
     // --- SEZIONE LIVEBLOG (ON/OFF, TESTO, FOTO, VOCALI) ---
