@@ -339,6 +339,46 @@
         </div>
       </div>
 
+      <!-- PANNELLO GESTIONE ACCESSI UTENTI (VISIBILE SOLO AGLI ADMIN) -->
+<div class="panel-card hidden" id="adminUsersCard" style="border-top: 4px solid var(--navy-deep);">
+  <h2>👥 Gestione Accessi Redazione</h2>
+  <p style="font-size:0.86rem; color:#6b7280; margin-bottom:16px;">
+    Crea, visualizza o rimuovi gli account dei ragazzi abilitati alla diretta e agli articoli di ErmesSanremo.
+  </p>
+
+  <div class="grid-2" style="margin-bottom:12px;">
+    <div class="field" style="margin-bottom:0;">
+      <label>Nome e Cognome (firma)</label>
+      <input type="text" id="newUserName" placeholder="Es. Sara Neri" />
+    </div>
+    <div class="field" style="margin-bottom:0;">
+      <label>Username di accesso</label>
+      <input type="text" id="newUserLogin" placeholder="Es. sara.neri" />
+    </div>
+  </div>
+
+  <div class="grid-2" style="margin-bottom:14px;">
+    <div class="field" style="margin-bottom:0;">
+      <label>Password</label>
+      <input type="text" id="newUserPass" placeholder="Es. sanremo2026" />
+    </div>
+    <div class="field" style="margin-bottom:0;">
+      <label>Ruolo</label>
+      <select id="newUserRole">
+        <option value="Redattore">Redattore</option>
+        <option value="Inviato Live">Inviato Live</option>
+        <option value="Admin">Admin</option>
+      </select>
+    </div>
+  </div>
+
+  <button type="button" onclick="createRedazioneUser()" class="btn-primary" style="width:auto; padding:10px 20px;">
+    ➕ Crea Accesso Utente
+  </button>
+
+  <div id="usersListBox" style="margin-top:18px; display:flex; flex-direction:column; gap:8px;"></div>
+</div>
+
       <!-- 3. FORM CREAZIONE ARTICOLO AMP -->
       <div class="panel-card">
         <h2>Nuovo Articolo o Pagella (Formato ⚡ AMP)</h2>
