@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ERMESANREMO — Lo Speciale del Festival | Giornale Universitario Ermes</title>
+  <meta name="description" content="Notizie, pagelle, curiosità e approfondimenti sul Festival di Sanremo a cura della redazione di Ermes - Giornale Universitario UMG." />
+  <link rel="icon" href="https://www.ermes-umg.it/favicon.ico" />
+
+  <!-- Google Fonts: Playfair Display (Editoriale) + Plus Jakarta Sans (UI moderna) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --navy-deep: #09132c;
+      --navy-mid: #12234d;
+      --gold-primary: #d4af37;
+      --gold-light: #f3e09c;
+      --gold-dark: #aa8520;
+      --bg-page: #faf9f6;
+      --bg-card: #ffffff;
+      --text-main: #111827;
+      --text-muted: #4b5563;
+      --border-soft: #e5e2d9;
+      --red-live: #dc2626;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* TOP BAR ISTITUZIONALE */
+    .top-strip {
+      background-color: #050b1a;
+      color: #cbd5e1;
+      font-size: 0.78rem;
+      padding: 6px 16px;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.25);
+    }
+
+    .top-strip-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .top-strip a:hover {
+      color: var(--gold-light);
+    }
+
+    .btn-redazione {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(212, 175, 55, 0.14);
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      color: var(--gold-light);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.75rem;
+      transition: all 0.2s ease;
+    }
+
+    .btn-redazione:hover {
+      background: var(--gold-primary);
+      color: var(--navy-deep);
+    }
+
+    /* HEADER PRINCIPALE BLU NOTTE & ORO */
+    header.site-header {
+      background: radial-gradient(circle at top center, #162b61 0%, var(--navy-deep) 75%);
+      padding: 26px 16px 20px;
+      text-align: center;
+      border-bottom: 3px solid var(--gold-primary);
+      box-shadow: 0 10px 30px rgba(9, 19, 44, 0.18);
+    }
+
+    .logo-wrapper {
+      max-width: 560px;
+      margin: 0 auto 14px;
+      padding: 4px 12px;
+    }
+
+    .logo-wrapper img {
+      width: 100%;
+      height: auto;
+      max-height: 145px;
+      object-fit: contain;
+      display: block;
+      margin: 0 auto;
+      filter: drop-shadow(0 4px 14px rgba(0, 0, 0, 0.45));
+    }
+
+    /* NAVIGAZIONE */
+    nav.main-nav {
+      max-width: 1200px;
+      margin: 14px auto 0;
+      padding-top: 12px;
+      border-top: 1px solid rgba(212, 175, 55, 0.25);
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px 22px;
+    }
+
+    nav.main-nav a {
+      color: #f8fafc;
+      font-size: 0.88rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 6px 10px;
+      border-radius: 6px;
+      transition: color 0.2s, background 0.2s;
+    }
+
+    nav.main-nav a:hover,
+    nav.main-nav a.active {
+      color: var(--gold-light);
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    nav.main-nav a.archive-link {
+      color: var(--gold-light);
+      border: 1px dashed rgba(212, 175, 55, 0.45);
+    }
+
+    /* CONTAINER PRINCIPALE */
+    .container {
+      max-width: 1200px;
+      margin: 28px auto 56px;
+      padding: 0 16px;
+    }
+
+    /* BANNER LIVEBLOG PLACEHOLDER (PRONTO PER IL PROSSIMO STEP) */
+    .live-teaser {
+      background: linear-gradient(90deg, var(--navy-deep), var(--navy-mid));
+      color: #ffffff;
+      border-radius: 12px;
+      padding: 14px 20px;
+      margin-bottom: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      border-left: 5px solid var(--gold-primary);
+      box-shadow: 0 4px 14px rgba(9, 19, 44, 0.08);
+    }
+
+    .live-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--red-live);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      background: #fff;
+      border-radius: 50%;
+      animation: pulse 1.4s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(1.3); }
+    }
+
+    /* GRIGLIA EDITORIALE: APERTURA + SIDEBAR */
+    .editorial-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    /* ARTICOLO IN PRIMO PIANO (HERO) */
+    .hero-article {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.04);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .hero-article:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(9, 19, 44, 0.09);
+    }
+
+    .hero-cover {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      background: linear-gradient(135deg, var(--navy-deep), #1e3a8a);
+      display: flex;
+      align-items: flex-end;
+      padding: 20px;
+      overflow: hidden;
+    }
+
+    .hero-cover img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .hero-cover::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(9, 19, 44, 0.85) 0%, rgba(9, 19, 44, 0.15) 60%, transparent 100%);
+    }
+
+    .cat-pill {
+      position: relative;
+      z-index: 2;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--gold-primary);
+      color: var(--navy-deep);
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 5px 12px;
+      border-radius: 6px;
+    }
+
+    .amp-tag {
+      position: relative;
+      z-index: 2;
+      margin-left: auto;
+      background: rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(6px);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+
+    .hero-body {
+      padding: 24px;
+    }
+
+    .hero-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(1.55rem, 2.5vw, 2.15rem);
+      line-height: 1.2;
+      color: var(--navy-deep);
+      margin-bottom: 12px;
+    }
+
+    .hero-excerpt {
+      color: var(--text-muted);
+      font-size: 1rem;
+      margin-bottom: 16px;
+    }
+
+    .article-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      color: #6b7280;
+      border-top: 1px solid var(--border-soft);
+      padding-top: 12px;
+    }
+
+    /* SEZIONE TITOLI */
+    .section-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 34px 0 18px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--navy-deep);
+    }
+
+    .section-heading h2 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.45rem;
+      color: var(--navy-deep);
+    }
+
+    .section-heading span {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--gold-dark);
+    }
+
+    /* GRIGLIA ARTICOLI SECONDARI */
+    .articles-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(9, 19, 44, 0.07);
+    }
+
+    .card-thumb {
+      aspect-ratio: 16 / 10;
+      background: var(--navy-mid);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .card-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: var(--navy-deep);
+      color: var(--gold-light);
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 4px 9px;
+      border-radius: 5px;
+      border: 1px solid rgba(212, 175, 55, 0.4);
+    }
+
+    .card-content {
+      padding: 16px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.18rem;
+      line-height: 1.28;
+      color: var(--navy-deep);
+      margin-bottom: 8px;
+    }
+
+    .card-desc {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+      flex: 1;
+    }
+
+    /* SIDEBAR: SERATE & PAGELLE */
+    .sidebar-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 22px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.03);
+    }
+
+    .sidebar-box.dark-box {
+      background: var(--navy-deep);
+      color: #ffffff;
+      border-color: rgba(212, 175, 55, 0.35);
+    }
+
+    .sidebar-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.25rem;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .serate-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .serate-list li a {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: all 0.2s;
+    }
+
+    .serate-list li a:hover {
+      border-color: var(--gold-primary);
+      background: rgba(212, 175, 55, 0.14);
+      color: var(--gold-light);
+    }
+
+    .serata-tag {
+      font-size: 0.72rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(212, 175, 55, 0.2);
+      color: var(--gold-light);
+    }
+
+    .quick-item {
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .quick-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .quick-item h4 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1rem;
+      color: var(--navy-deep);
+      margin-bottom: 4px;
+    }
+
+    .quick-item span {
+      font-size: 0.78rem;
+      color: #6b7280;
+    }
+
+    /* FOOTER */
+    footer {
+      background: var(--navy-deep);
+      color: #cbd5e1;
+      border-top: 3px solid var(--gold-primary);
+      padding: 36px 16px;
+      text-align: center;
+      font-size: 0.86rem;
+    }
+
+    footer .footer-brand {
+      font-family: 'Playfair Display', Georgia, serif;
+      color: var(--gold-light);
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    footer .footer-links {
+      margin: 14px 0;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    footer .footer-links a:hover {
+      color: var(--gold-light);
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 900px) {
+      .editorial-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 620px) {
+      .articles-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero-body {
+        padding: 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- BARRA SUPERIORE -->
+  <div class="top-strip">
+    <div class="top-strip-inner">
+      <div>
+        <a href="https://www.ermes-umg.it" target="_blank" rel="noopener">← Torna a <strong>Ermes Giornale Universitario</strong></a>
+      </div>
+      <div>
+        <a href="redazione.html" class="btn-redazione">🔐 Accesso Redazione</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- TESTATA BLU NOTTE & ORO CON LOGO TRASPARENTE -->
+  <header class="site-header">
+    <div class="logo-wrapper">
+      <img src="assets/logo-ermesanremo.png" alt="ErmesSanremo - Giornale Universitario Ermes" />
+    </div>
+
+    <nav class="main-nav" aria-label="Navigazione principale">
+      <a href="index.html" class="active">Home</a>
+      <a href="#articoli">Articoli &amp; News</a>
+      <a href="#pagelle">Pagelle &amp; Serate</a>
+      <a href="#live-section">Liveblog</a>
+      <a href="archivio/2026/index.html" class="archive-link">📂 Archivio 2026</a>
+    </nav>
+  </header>
+
+  <main class="container">
+
+    <!-- STRISCIA PREDISPOSTA PER IL LIVEBLOG -->
+    <div class="live-teaser" id="live-section">
+      <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+        <span class="live-badge"><span class="live-dot"></span> Speciale Festival</span>
+        <span style="font-size:0.95rem;">Segui il racconto dell'Ariston con gli inviati e la redazione di <strong>Ermes UMG</strong>.</span>
+      </div>
+      <a href="#articoli" style="color:var(--gold-light); font-weight:700; font-size:0.86rem;">Scopri gli articoli ↓</a>
+    </div>
+
+    <!-- GRIGLIA PRINCIPALE -->
+    <div class="editorial-grid">
+
+      <!-- COLONNA SINISTRA: APERTURA + ARTICOLI AMP -->
+      <div>
+        <!-- ARTICOLO IN PRIMO PIANO -->
+        <article class="hero-article">
+          <a href="articolo.html">
+            <div class="hero-cover">
+              <!-- Qui verrà mostrata la foto dell'articolo in primo piano -->
+              <span class="cat-pill">In Primo Piano</span>
+              <span class="amp-tag">⚡ Lettura rapida AMP</span>
+            </div>
+            <div class="hero-body">
+              <h1 class="hero-title">Benvenuti su ErmesSanremo: al via lo speciale della redazione universitaria</h1>
+              <p class="hero-excerpt">
+                Recensioni, pagelle delle cinque serate, retroscena, analisi dei testi e curiosità dal Teatro Ariston raccontate dagli studenti dell'Università Magna Græcia.
+              </p>
+              <div class="article-meta">
+                <span>A cura della <strong>Redazione Ermes UMG</strong></span>
+                <span>Leggi l'articolo →</span>
+              </div>
+            </div>
+          </a>
+        </article>
+
+        <!-- ELENCO ARTICOLI -->
+        <div class="section-heading" id="articoli">
+          <h2>Ultime dal Festival</h2>
+          <span>⚡ Articoli in formato AMP</span>
+        </div>
+
+        <div class="articles-grid" id="articles-container">
+          <!-- Card esempio 1 (verranno poi popolate automaticamente dagli articoli pubblicati dalla redazione) -->
+          <article class="card">
+            <a href="articolo.html" style="display:flex; flex-direction:column; height:100%;">
+              <div class="card-thumb">
+                <span class="card-badge">Musica &amp; Testi</span>
+              </div>
+              <div class="card-content">
+                <h3 class="card-title">I brani in gara: guida all'ascolto e temi principali di questa edizione</h3>
+                <p class="card-desc">Un primo sguardo alle canzoni che ascolteremo sul palco dell'Ariston tra debutti, ritorni e sorprese.</p>
+                <div class="article-meta">
+                  <span>Redazione Ermes</span>
+                  <span>⚡ AMP</span>
+                </div>
+              </div>
+            </a>
+          </article>
+
+          <!-- Card esempio 2 -->
+          <article class="card">
+            <a href="articolo.html" style="display:flex; flex-direction:column; height:100%;">
+              <div class="card-thumb">
+                <span class="card-badge">Pagelle</span>
+              </div>
+              <div class="card-content">
+                <h3 class="card-title">Come funzioneranno i voti e le pagelle della redazione serata per serata</h3>
+                <p class="card-desc">Tutti i criteri della giuria interna di Ermes UMG per valutare esibizioni, look e ospiti.</p>
+                <div class="article-meta">
+                  <span>Redazione Ermes</span>
+                  <span>⚡ AMP</span>
+                </div>
+              </div>
+            </a>
+          </article>
+        </div>
+      </div>
+
+      <!-- COLONNA DESTRA (SIDEBAR): LE 5 SERATE & APPROFONDIMENTI -->
+      <aside>
+        <div class="sidebar-box dark-box" id="pagelle">
+          <h3 class="sidebar-title">
+            <span>Le 5 Serate &amp; Pagelle</span>
+            <span style="color:var(--gold-light); font-size:0.85rem;">★</span>
+          </h3>
+          <ul class="serate-list">
+            <li><a href="articolo.html?serata=1"><span>Prima Serata</span> <span class="serata-tag">In arrivo</span></a></li>
+            <li><a href="articolo.html?serata=2"><span>Seconda Serata</span> <span class="serata-tag">In arrivo</span></a></li>
+            <li><a href="articolo.html?serata=3"><span>Terza Serata</span> <span class="serata-tag">In arrivo</span></a></li>
+            <li><a href="articolo.html?serata=4"><span>Quarta Serata (Cover)</span> <span class="serata-tag">In arrivo</span></a></li>
+            <li><a href="articolo.html?serata=5"><span>Serata Finale</span> <span class="serata-tag">In arrivo</span></a></li>
+          </ul>
+        </div>
+
+        <div class="sidebar-box">
+          <h3 class="sidebar-title" style="color:var(--navy-deep);">
+            <span>Edizioni Precedenti</span>
+          </h3>
+          <p style="font-size:0.88rem; color:var(--text-muted); margin-bottom:14px;">
+            Vuoi rileggere le pagelle, il liveblog e i sondaggi dello scorso anno?
+          </p>
+          <a href="archivio/2026/index.html" style="display:block; text-align:center; background:var(--navy-deep); color:var(--gold-light); font-weight:700; font-size:0.86rem; padding:10px 14px; border-radius:8px; border:1px solid var(--gold-primary);">
+            Vai all'Archivio Sanremo 2026 →
+          </a>
+        </div>
+      </aside>
+
+    </div>
+  </main>
+
+  <footer>
+    <div class="footer-brand">ERMESANREMO — Giornale Universitario Ermes</div>
+    <p>Speciale dedicato al Festival della Canzone Italiana a cura della redazione UMG.</p>
+    <div class="footer-links">
+      <a href="https://www.ermes-umg.it" target="_blank" rel="noopener">Sito Ufficiale Ermes UMG</a>
+      <a href="archivio/2026/index.html">Archivio Edizione 2026</a>
+      <a href="redazione.html">Area Redazione</a>
+    </div>
+    <p style="font-size:0.78rem; color:#94a3b8; margin-top:10px;">Creato per la redazione di Ermes UMG</p>
+  </footer>
+
+</body>
+</html>
