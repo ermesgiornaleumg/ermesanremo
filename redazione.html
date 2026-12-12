@@ -377,8 +377,9 @@
         <img src="assets/logo-ermesanremo.png" alt="ErmesSanremo" onerror="this.style.display='none'" />
         <span style="font-weight:700; font-size:0.95rem; color:var(--gold-light);">Pannello Redazione</span>
       </div>
-      <div style="display:flex; align-items:center; gap:10px;">
-        <a href="index.html" target="_blank" style="color:#cbd5e1; font-size:0.82rem; text-decoration:none;">Vedi Sito ↗</a>
+      <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+        <a href="live.html" target="_blank" style="color:#86efac; font-size:0.82rem; font-weight:700; text-decoration:none;">💬 Chat Live ↗</a>
+        <a href="index.html" target="_blank" style="color:#cbd5e1; font-size:0.82rem; text-decoration:none;">Home ↗</a>
         <span class="badge-user">✍️ <span id="userDisplay">Redattore</span></span>
         <button type="button" onclick="logout()" class="btn-logout">Esci</button>
       </div>
@@ -386,24 +387,23 @@
 
     <main class="main-container">
 
-      <!-- 1. REGIA DIRETTA LIVEBLOG (VISIBILE SE PERMESSO 'live' ATTIVO) -->
-      <div class="panel-card hidden" id="panelLiveblog" style="border-top: 4px solid #dc2626;">
+      <!-- 1. REGIA DIRETTA LIVEBLOG -->
+      <div class="panel-card hidden" id="panelLiveblog" style="border-top: 4px solid #075e54;">
         <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; margin-bottom:16px;">
           <div>
-            <h2>🎙️ Diretta Liveblog (Stile WhatsApp)</h2>
-            <p style="font-size:0.86rem; color:#6b7280;">Invia aggiornamenti lampo, foto o messaggi vocali nel canale live della Home.</p>
+            <h2>🎙️ Chat Diretta Liveblog (live.html)</h2>
+            <p style="font-size:0.86rem; color:#6b7280;">Invia messaggi, foto o note vocali nella pagina dedicata <code>live.html</code>.</p>
           </div>
-          <!-- INTERRUTTORE ON/OFF VISIBILE SOLO AGLI ADMIN -->
           <div id="adminLiveToggleWrap" class="hidden" style="display:flex; align-items:center; gap:10px;">
-            <span id="liveStateBadge" style="font-weight:800; font-size:0.82rem; padding:6px 12px; border-radius:999px; background:#fee2e2; color:#991b1b;">● OFFLINE</span>
+            <span id="liveStateBadge" style="font-weight:800; font-size:0.82rem; padding:6px 12px; border-radius:999px; background:#fee2e2; color:#991b1b;">● PAUSA</span>
             <button type="button" id="toggleLiveBtn" onclick="toggleLiveStatus()" style="background:var(--navy-deep); color:var(--gold-light); border:1px solid var(--gold-primary); padding:8px 14px; border-radius:9px; font-weight:700; cursor:pointer;">
-              Attiva Diretta su Home
+              Segna "In Diretta"
             </button>
           </div>
         </div>
 
         <div style="background:#f9fafb; border:1px solid #e5e7eb; border-radius:12px; padding:14px;">
-          <textarea id="liveTextInput" rows="2" placeholder="Scrivi un aggiornamento rapido per la diretta..." style="width:100%; border:1px solid #d1d5db; border-radius:8px; padding:10px; font-family:inherit; margin-bottom:10px;"></textarea>
+          <textarea id="liveTextInput" rows="2" placeholder="Scrivi un aggiornamento rapido per la chat live..." style="width:100%; border:1px solid #d1d5db; border-radius:8px; padding:10px; font-family:inherit; margin-bottom:10px;"></textarea>
 
           <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px;">
             <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
@@ -419,8 +419,8 @@
               <span id="mediaPreviewLabel" style="font-size:0.8rem; color:#059669; font-weight:600;"></span>
             </div>
 
-            <button type="button" id="sendLiveMsgBtn" onclick="sendLiveMessage()" style="background:#16a34a; color:#fff; border:none; padding:9px 18px; border-radius:9px; font-weight:700; cursor:pointer;">
-              Invia in Diretta ➤
+            <button type="button" id="sendLiveMsgBtn" onclick="sendLiveMessage()" style="background:#075e54; color:#fff; border:none; padding:9px 18px; border-radius:9px; font-weight:700; cursor:pointer;">
+              Invia in Chat ➤
             </button>
           </div>
         </div>
@@ -428,7 +428,39 @@
         <div id="adminLiveList" style="margin-top:16px; max-height:240px; overflow-y:auto; display:flex; flex-direction:column; gap:8px;"></div>
       </div>
 
-      <!-- 2. CLASSIFICA CANZONI & PLAYLIST SPOTIFY (VISIBILE SE PERMESSO 'spotify' ATTIVO) -->
+      <!-- 2. REGIA TELEVOTO IN HOME (VISIBILE AGLI ADMIN) -->
+      <div class="panel-card hidden" id="panelTelevoto" style="border-top: 4px solid var(--gold-primary);">
+        <h2>🗳️ Televoto &amp; Sondaggio in Home Page</h2>
+        <p style="font-size:0.86rem; color:#6b7280; margin-bottom:16px;">
+          Attiva il box televoto su <code>index.html</code> e inserisci la domanda con le opzioni (una per riga).
+        </p>
+
+        <div class="grid-2" style="margin-bottom:12px;">
+          <div class="field" style="margin-bottom:0;">
+            <label>Domanda del Televoto</label>
+            <input type="text" id="pollQuestionInput" placeholder="Es. Chi merita la vittoria nella Prima Serata?" />
+          </div>
+          <div class="field" style="margin-bottom:0;">
+            <label>Stato in Home Page</label>
+            <select id="pollActiveSelect">
+              <option value="true">🟢 Attivo e Visibile in Home</option>
+              <option value="false">🔴 Nascosto / Chiuso</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Opzioni di voto (scrivi una scelta per ogni riga)</label>
+          <textarea id="pollOptionsInput" rows="4" placeholder="Artista 1 - Titolo Brano&#10;Artista 2 - Titolo Brano&#10;Artista 3 - Titolo Brano"></textarea>
+        </div>
+
+        <button type="button" id="savePollBtn" onclick="saveTelevotoAdmin()" class="btn-primary" style="width:auto; padding:10px 22px;">
+          💾 Salva e Aggiorna Televoto in Home
+        </button>
+        <div id="pollStatus" class="status-banner hidden"></div>
+      </div>
+
+      <!-- 3. CLASSIFICA CANZONI & PLAYLIST SPOTIFY -->
       <div class="panel-card hidden" id="panelSpotify" style="border-top: 4px solid var(--spotify-green);">
         <h2>🎧 Classifica Brani &amp; Playlist Spotify</h2>
         <p style="font-size:0.86rem; color:#6b7280; margin-bottom:16px;">
@@ -455,11 +487,11 @@
         <div id="spotifyStatus" class="status-banner hidden"></div>
       </div>
 
-      <!-- 3. GESTIONE ACCESSI & PERMESSI UTENTI (VISIBILE SOLO AGLI ADMIN) -->
+      <!-- 4. GESTIONE ACCESSI & PERMESSI UTENTI -->
       <div class="panel-card hidden" id="panelAdminUsers" style="border-top: 4px solid var(--navy-deep);">
         <h2>👥 Gestione Accessi &amp; Permessi Redazione</h2>
         <p style="font-size:0.86rem; color:#6b7280; margin-bottom:16px;">
-          Crea gli account dei redattori e scegli esattamente quali funzioni abilitare per ciascuno (Livechat, Articoli/Pagellino, Classifica Spotify o Admin).
+          Crea gli account dei redattori e scegli esattamente quali funzioni abilitare per ciascuno.
         </p>
 
         <div class="grid-2" style="margin-bottom:12px;">
@@ -491,7 +523,7 @@
           <label class="perm-item"><input type="checkbox" id="permLive" checked /> 🎙️ Diretta Liveblog (Chat)</label>
           <label class="perm-item"><input type="checkbox" id="permArticles" /> 📰 Articoli &amp; Pagellino AMP</label>
           <label class="perm-item"><input type="checkbox" id="permSpotify" /> 🎧 Classifica &amp; Playlist Spotify</label>
-          <label class="perm-item"><input type="checkbox" id="permAdmin" /> ⚙️ Admin (ON/OFF Diretta + Utenti)</label>
+          <label class="perm-item"><input type="checkbox" id="permAdmin" /> ⚙️ Admin (Televoto + Diretta + Utenti)</label>
         </div>
 
         <button type="button" onclick="createRedazioneUser()" class="btn-primary" style="width:auto; padding:10px 22px;">
@@ -501,7 +533,7 @@
         <div id="usersListBox" style="margin-top:18px; display:flex; flex-direction:column; gap:8px;"></div>
       </div>
 
-      <!-- 4. ARTICOLI & PAGELLINO SCOLASTICO AMP (VISIBILE SE PERMESSO 'articles' ATTIVO) -->
+      <!-- 5. ARTICOLI & PAGELLINO SCOLASTICO AMP -->
       <div class="hidden" id="panelArticlesWrap">
         <div class="config-box" id="tokenAlert">
           <strong>⚙️ Collegamento GitHub per Articoli AMP:</strong> Incolla qui una sola volta il <em>GitHub Token</em> del repository <code>ermesanremo</code>:
@@ -517,7 +549,6 @@
             Scegli se scrivere un articolo classico oppure compilare la <strong>Pagella Scolastica ufficiale</strong> della serata con voti e giudizi riga per riga.
           </p>
 
-          <!-- SELETTORE MODALITÀ -->
           <div class="mode-tabs">
             <button type="button" class="mode-tab active" id="tabStandard" onclick="setArticleMode('standard')">✍️ Articolo / Recensione</button>
             <button type="button" class="mode-tab" id="tabPagellino" onclick="setArticleMode('pagellino')">📋 Pagellino Scolastico (Registro Voti)</button>
@@ -577,7 +608,6 @@
             </div>
           </div>
 
-          <!-- SEZIONE SPECIFICA PER IL PAGELLINO SCOLASTICO -->
           <div id="pagellinoSection" class="pagella-builder hidden">
             <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
               <div>
@@ -727,7 +757,9 @@
       }
 
       if (perms.admin) {
+        document.getElementById("panelTelevoto").classList.remove("hidden");
         document.getElementById("panelAdminUsers").classList.remove("hidden");
+        loadTelevotoAdmin();
         loadRedazioneUsers();
       }
 
@@ -818,15 +850,66 @@
       location.reload();
     }
 
-    // --- GESTIONE UTENTI & PERMESSI (SOLO ADMIN) ---
+    // --- TELEVOTO IN HOME (ADMIN) ---
+    async function loadTelevotoAdmin() {
+      try {
+        const res = await fetch(`${LIVE_WORKER_URL}/poll?t=${Date.now()}`);
+        if (!res.ok) return;
+        const poll = await res.json();
+        document.getElementById("pollQuestionInput").value = poll.question || "";
+        document.getElementById("pollActiveSelect").value = poll.active ? "true" : "false";
+        if (poll.options && poll.options.length > 0) {
+          document.getElementById("pollOptionsInput").value = poll.options.map(o => o.label).join("\n");
+        }
+      } catch (e) {}
+    }
+
+    async function saveTelevotoAdmin() {
+      const question = document.getElementById("pollQuestionInput").value.trim();
+      const active = document.getElementById("pollActiveSelect").value === "true";
+      const lines = document.getElementById("pollOptionsInput").value
+        .split("\n")
+        .map(l => l.trim())
+        .filter(Boolean);
+
+      if (active && (!question || lines.length < 2)) {
+        return alert("Inserisci la domanda del televoto e almeno 2 opzioni (una per riga).");
+      }
+
+      const btn = document.getElementById("savePollBtn");
+      const statusEl = document.getElementById("pollStatus");
+      btn.disabled = true;
+
+      try {
+        const res = await fetch(`${LIVE_WORKER_URL}/poll`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ active, question, options: lines })
+        });
+        if (res.ok) {
+          statusEl.className = "status-banner status-ok";
+          statusEl.innerText = active
+            ? "✅ Televoto pubblicato e visibile ora su index.html!"
+            : "✅ Televoto nascosto dalla Home Page.";
+          statusEl.classList.remove("hidden");
+        } else {
+          throw new Error("Errore salvataggio televoto");
+        }
+      } catch (e) {
+        statusEl.className = "status-banner status-err";
+        statusEl.innerText = "Errore nel salvataggio (verifica di aver deployato il nuovo worker.js).";
+        statusEl.classList.remove("hidden");
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    // --- GESTIONE UTENTI & PERMESSI ---
     async function loadRedazioneUsers() {
       const box = document.getElementById("usersListBox");
       try {
         const res = await fetch(`${LIVE_WORKER_URL}/users?t=${Date.now()}`);
-        if (!res.ok) {
-          box.innerHTML = `<p style="font-size:0.84rem; color:#b91c1c;">⚠️ Aggiorna prima il codice del Worker Cloudflare (<code>worker.js</code>) per attivare il salvataggio utenti.</p>`;
-          return;
-        }
+        if (!res.ok) return;
         const data = await res.json();
         const users = data.users || [];
 
@@ -838,9 +921,9 @@
         box.innerHTML = users.map(u => {
           const p = u.permissions || {};
           const badges = [
-            p.live ? `<span style="background:#fee2e2; color:#991b1b; padding:2px 7px; border-radius:999px; font-size:0.72rem; font-weight:700;">🎙️ Livechat</span>` : "",
+            p.live ? `<span style="background:#dcfce7; color:#166534; padding:2px 7px; border-radius:999px; font-size:0.72rem; font-weight:700;">🎙️ Livechat</span>` : "",
             p.articles ? `<span style="background:#fef3c7; color:#92400e; padding:2px 7px; border-radius:999px; font-size:0.72rem; font-weight:700;">📰 Articoli/Pagelle</span>` : "",
-            p.spotify ? `<span style="background:#dcfce7; color:#166534; padding:2px 7px; border-radius:999px; font-size:0.72rem; font-weight:700;">🎧 Spotify</span>` : "",
+            p.spotify ? `<span style="background:#d1fae5; color:#065f46; padding:2px 7px; border-radius:999px; font-size:0.72rem; font-weight:700;">🎧 Spotify</span>` : "",
             p.admin ? `<span style="background:#e0e7ff; color:#1e3a8a; padding:2px 7px; border-radius:999px; font-size:0.72rem; font-weight:700;">⚙️ Admin</span>` : ""
           ].filter(Boolean).join(" ");
 
@@ -886,7 +969,7 @@
         document.getElementById("newUserLink").value = "";
         loadRedazioneUsers();
       } else {
-        alert("Errore nel salvataggio utente. Verifica di aver incollato e deployato worker.js su Cloudflare.");
+        alert("Errore nel salvataggio utente.");
       }
     }
 
@@ -1011,13 +1094,13 @@
       if (isLiveActive) {
         badge.style.background = "#dcfce7";
         badge.style.color = "#166534";
-        badge.innerText = "● IN DIRETTA (VISIBILE)";
-        btn.innerText = "Spegni Diretta";
+        badge.innerText = "● IN DIRETTA";
+        btn.innerText = "Metti in Pausa";
       } else {
         badge.style.background = "#fee2e2";
         badge.style.color = "#991b1b";
-        badge.innerText = "● OFFLINE (NASCOSTA)";
-        btn.innerText = "Attiva Diretta su Home";
+        badge.innerText = "● PAUSA";
+        btn.innerText = "Segna \"In Diretta\"";
       }
     }
 
@@ -1114,7 +1197,7 @@
         loadAdminLiveState();
       } finally {
         btn.disabled = false;
-        btn.innerText = "Invia in Diretta ➤";
+        btn.innerText = "Invia in Chat ➤";
       }
     }
 
