@@ -680,5 +680,59 @@
     <p style="font-size:0.78rem; color:#94a3b8; margin-top:10px;">Creato per la redazione di Ermes UMG</p>
   </footer>
 
+  <script>
+  document.addEventListener("DOMContentLoaded", async () => {
+    try {
+      const res = await fetch("data/articoli.json?t=" + Date.now());
+      if (!res.ok) return;
+      const data = await res.json();
+      const articoli = data.articoli || [];
+      if (articoli.length === 0) return;
+
+      const hero = articoli.find(a => a.in_evidenza) || articoli[0];
+      const heroLink = document.querySelector(".hero-article a");
+      if (hero && heroLink) {
+        heroLink.href = hero.url || "articolo.html";
+        heroLink.querySelector(".cat-pill").textContent = hero.categoria;
+        heroLink.querySelector(".hero-title").textContent = hero.titolo;
+        heroLink.querySelector(".hero-excerpt").textContent = hero.sottotitolo;
+        heroLink.querySelector(".article-meta span").innerHTML = `A cura di <strong>${hero.autore}</strong>`;
+        if (hero.immagine) {
+          const cover = heroLink.querySelector(".hero-cover");
+          const img = document.createElement("img");
+          img.src = hero.immagine;
+          img.alt = hero.titolo;
+          cover.prepend(img);
+        }
+      }
+
+      const altri = articoli.filter(a => a.id !== hero.id);
+      const grid = document.getElementById("articles-container");
+      if (altri.length > 0 && grid) {
+        grid.innerHTML = altri.map(art => `
+          <article class="card">
+            <a href="${art.url || 'articolo.html'}" style="display:flex; flex-direction:column; height:100%;">
+              <div class="card-thumb">
+                ${art.immagine ? `<img src="${art.immagine}" alt="${art.titolo}">` : ""}
+                <span class="card-badge">${art.categoria}</span>
+              </div>
+              <div class="card-content">
+                <h3 class="card-title">${art.titolo}</h3>
+                <p class="card-desc">${art.sottotitolo}</p>
+                <div class="article-meta">
+                  <span>${art.autore}</span>
+                  <span>⚡ AMP</span>
+                </div>
+              </div>
+            </a>
+          </article>
+        `).join("");
+      }
+    } catch (e) {
+      console.log("Caricamento articoli iniziale");
+    }
+  });
+</script>
+
 </body>
 </html>
